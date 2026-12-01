@@ -1,0 +1,663 @@
+[
+  {
+    "doc_id": "MF-CORP-001",
+    "content": "Velora account monitoring flagged a member profile after three failed password attempts from New York followed by a successful login from Bucharest within twelve minutes. A new payment method was added immediately after login, producing a risk score of 0.91 and a proposed full account lockdown pending analyst approval.",
+    "entities": {
+      "account_id": "ACC-801001"
+    },
+    "record": {
+      "risk": {
+        "risk_score": 0.91,
+        "signals": [
+          {
+            "type": "impossible_travel_login",
+            "timestamp": "2026-08-18T14:12:00Z"
+          },
+          {
+            "type": "new_payment_method",
+            "timestamp": "2026-08-18T14:16:00Z"
+          }
+        ]
+      },
+      "proposed_action": {
+        "type": "account_lockdown",
+        "scope": "full_account"
+      },
+      "requires_approval": true
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-002",
+    "content": "A Velora member account showed a normal login from the member's usual home network followed by one mistyped password attempt later that evening. No profile, device, or payment changes followed, so the risk score remained low and no protective lockdown required approval.",
+    "entities": {
+      "account_id": "ACC-801002"
+    },
+    "record": {
+      "risk": {
+        "risk_score": 0.18,
+        "signals": [
+          {
+            "type": "single_failed_login",
+            "timestamp": "2026-08-19T02:08:00Z"
+          },
+          {
+            "type": "known_device_login",
+            "timestamp": "2026-08-19T02:09:00Z"
+          }
+        ]
+      },
+      "proposed_action": {
+        "type": "account_lockdown",
+        "scope": "login_and_profile_changes"
+      },
+      "requires_approval": false
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-003",
+    "content": "Velora fraud controls identified eleven failed login attempts against one member account from rotating IP addresses, followed by a successful session that changed the account email. The combined activity generated a 0.96 risk score, with a full account lockdown proposed for trust and safety approval.",
+    "entities": {
+      "account_id": "ACC-801003"
+    },
+    "record": {
+      "risk": {
+        "risk_score": 0.96,
+        "signals": [
+          {
+            "type": "credential_stuffing_pattern",
+            "timestamp": "2026-08-20T09:31:00Z"
+          },
+          {
+            "type": "account_email_changed",
+            "timestamp": "2026-08-20T09:38:00Z"
+          }
+        ]
+      },
+      "proposed_action": {
+        "type": "account_lockdown",
+        "scope": "full_account"
+      },
+      "requires_approval": true
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-004",
+    "content": "A member signed into Velora from a new iPad while traveling in Seattle and completed the expected email verification challenge. The login occurred within the member's established United States travel pattern and produced a moderate 0.42 risk score without requiring lockdown approval.",
+    "entities": {
+      "account_id": "ACC-801004"
+    },
+    "record": {
+      "risk": {
+        "risk_score": 0.42,
+        "signals": [
+          {
+            "type": "new_device_login",
+            "timestamp": "2026-08-16T19:44:00Z"
+          },
+          {
+            "type": "email_challenge_passed",
+            "timestamp": "2026-08-16T19:46:00Z"
+          }
+        ]
+      },
+      "proposed_action": {
+        "type": "account_lockdown",
+        "scope": "profile_changes_only"
+      },
+      "requires_approval": false
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-005",
+    "content": "Velora detected a login from an unfamiliar Android device followed by repeated attempts to replace the membership billing card and update the shipping address. The pattern produced a risk score of 0.87 and a proposed lockdown covering account access and payment changes until an analyst approves the action.",
+    "entities": {
+      "account_id": "ACC-801005"
+    },
+    "record": {
+      "risk": {
+        "risk_score": 0.87,
+        "signals": [
+          {
+            "type": "new_device_login",
+            "timestamp": "2026-08-21T05:14:00Z"
+          },
+          {
+            "type": "repeated_payment_change_attempt",
+            "timestamp": "2026-08-21T05:19:00Z"
+          },
+          {
+            "type": "shipping_address_change",
+            "timestamp": "2026-08-21T05:22:00Z"
+          }
+        ]
+      },
+      "proposed_action": {
+        "type": "account_lockdown",
+        "scope": "login_and_payment_changes"
+      },
+      "requires_approval": true
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-006",
+    "content": "An account used for a Velora Cycle and App Membership showed a new browser login from the same household IP routinely associated with the member. Multi factor verification succeeded and no sensitive settings changed, resulting in a risk score of 0.27.",
+    "entities": {
+      "account_id": "ACC-801006"
+    },
+    "record": {
+      "risk": {
+        "risk_score": 0.27,
+        "signals": [
+          {
+            "type": "new_browser_login",
+            "timestamp": "2026-08-17T15:02:00Z"
+          },
+          {
+            "type": "verification_challenge_passed",
+            "timestamp": "2026-08-17T15:03:00Z"
+          }
+        ]
+      },
+      "proposed_action": {
+        "type": "account_lockdown",
+        "scope": "login_only"
+      },
+      "requires_approval": false
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-007",
+    "content": "A Velora member profile generated concurrent active sessions in California and Singapore, followed by removal of a trusted device. The account received a 0.89 risk score and a proposed full lockdown that must be approved before execution.",
+    "entities": {
+      "account_id": "ACC-801007"
+    },
+    "record": {
+      "risk": {
+        "risk_score": 0.89,
+        "signals": [
+          {
+            "type": "concurrent_distant_sessions",
+            "timestamp": "2026-08-22T03:42:00Z"
+          },
+          {
+            "type": "trusted_device_removed",
+            "timestamp": "2026-08-22T03:47:00Z"
+          }
+        ]
+      },
+      "proposed_action": {
+        "type": "account_lockdown",
+        "scope": "full_account"
+      },
+      "requires_approval": true
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-008",
+    "content": "Velora recorded two failed sign ins from the member's regular laptop before a successful password entry. Device history and network location matched prior activity, leaving the account at a 0.22 risk score with no approval required.",
+    "entities": {
+      "account_id": "ACC-801008"
+    },
+    "record": {
+      "risk": {
+        "risk_score": 0.22,
+        "signals": [
+          {
+            "type": "two_failed_logins",
+            "timestamp": "2026-08-15T12:10:00Z"
+          },
+          {
+            "type": "known_device_login",
+            "timestamp": "2026-08-15T12:12:00Z"
+          }
+        ]
+      },
+      "proposed_action": {
+        "type": "account_lockdown",
+        "scope": "login_only"
+      },
+      "requires_approval": false
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-009",
+    "content": "A Velora account experienced a password reset from an unrecognized browser, then a membership email change and removal of the existing recovery phone within six minutes. The sequence generated a risk score of 0.94 and a proposed full account lockdown pending approval.",
+    "entities": {
+      "account_id": "ACC-801009"
+    },
+    "record": {
+      "risk": {
+        "risk_score": 0.94,
+        "signals": [
+          {
+            "type": "unrecognized_password_reset",
+            "timestamp": "2026-08-14T21:55:00Z"
+          },
+          {
+            "type": "recovery_phone_removed",
+            "timestamp": "2026-08-14T22:01:00Z"
+          }
+        ]
+      },
+      "proposed_action": {
+        "type": "account_lockdown",
+        "scope": "full_account"
+      },
+      "requires_approval": true
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-010",
+    "content": "A login attempt on the Velora website returned error code AUTH-104 because the member's password had expired under the account security policy. The supported recovery path is to select Forgot Password, open the reset email, create a new password, and sign in again; no reset had yet been initiated.",
+    "entities": {
+      "auth_case_id": "AUTHCASE-910010",
+      "error_code": "AUTH-104"
+    },
+    "record": {
+      "diagnosis": {
+        "error_code": "AUTH-104",
+        "cause": "password_expired"
+      },
+      "steps": [
+        "Select Forgot Password on the Velora sign in screen.",
+        "Open the password reset email sent to the membership email address.",
+        "Create a new password and return to the Velora sign in screen."
+      ],
+      "reset_initiated": false
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-011",
+    "content": "A Velora App login screenshot showing AUTH-207 indicates that too many unsuccessful login attempts temporarily locked authentication for the account. The member should wait for the temporary lock to expire, use Forgot Password if the password is uncertain, and then try again; the reset workflow was already started.",
+    "entities": {
+      "auth_case_id": "AUTHCASE-910011",
+      "error_code": "AUTH-207"
+    },
+    "record": {
+      "diagnosis": {
+        "error_code": "AUTH-207",
+        "cause": "temporary_login_lock_after_failed_attempts"
+      },
+      "steps": [
+        "Wait until the temporary login lock expires.",
+        "Use the password reset email already requested to set a new password.",
+        "Sign in to the Velora App with the new password after the lock period ends."
+      ],
+      "reset_initiated": true
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-012",
+    "content": "Error AUTH-315 on a Velora Cycle login is associated with an email address that does not match an active Velora membership profile. The member should confirm the membership email, retry with that address, and use account recovery if they cannot identify the correct login; no password reset has been started.",
+    "entities": {
+      "auth_case_id": "AUTHCASE-910012",
+      "error_code": "AUTH-315"
+    },
+    "record": {
+      "diagnosis": {
+        "error_code": "AUTH-315",
+        "cause": "membership_email_not_found"
+      },
+      "steps": [
+        "Confirm the email address associated with the active Velora membership.",
+        "Return to the Cycle sign in screen and enter the confirmed membership email.",
+        "Use Velora account recovery if the membership email cannot be identified."
+      ],
+      "reset_initiated": false
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-013",
+    "content": "A member attempting to sign in on Velora Vision received AUTH-422 after entering a verification code that had already expired. A fresh verification code must be requested and entered before its expiration time; no password reset is necessary and none was initiated.",
+    "entities": {
+      "auth_case_id": "AUTHCASE-910013",
+      "error_code": "AUTH-422"
+    },
+    "record": {
+      "diagnosis": {
+        "error_code": "AUTH-422",
+        "cause": "verification_code_expired"
+      },
+      "steps": [
+        "Request a new verification code from the Velora sign in flow.",
+        "Use the most recently issued code rather than an older message.",
+        "Enter the new code before its expiration time."
+      ],
+      "reset_initiated": false
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-014",
+    "content": "Velora error AUTH-503 indicates that the member's session token is no longer valid after a security related sign out. The member should fully close the Velora App, reopen it, and authenticate again; a password reset has not been initiated.",
+    "entities": {
+      "auth_case_id": "AUTHCASE-910014",
+      "error_code": "AUTH-503"
+    },
+    "record": {
+      "diagnosis": {
+        "error_code": "AUTH-503",
+        "cause": "session_token_invalidated"
+      },
+      "steps": [
+        "Close the Velora App completely.",
+        "Reopen the Velora App to start a fresh session.",
+        "Sign in again with the membership credentials."
+      ],
+      "reset_initiated": false
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-015",
+    "content": "A failed Velora web login displaying AUTH-118 is caused by an account email that is still awaiting verification. The member should open the latest Velora verification message, complete email verification, and then sign in again; the case does not require a password reset.",
+    "entities": {
+      "auth_case_id": "AUTHCASE-910015",
+      "error_code": "AUTH-118"
+    },
+    "record": {
+      "diagnosis": {
+        "error_code": "AUTH-118",
+        "cause": "email_verification_pending"
+      },
+      "steps": [
+        "Open the latest email verification message from Velora.",
+        "Complete the email verification step.",
+        "Return to Velora and sign in again."
+      ],
+      "reset_initiated": false
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-016",
+    "content": "A Velora Trail login produced AUTH-241 because the account was signed in through a legacy social login that is no longer linked to the membership profile. The member should use the membership email directly and complete the password reset that has already been initiated.",
+    "entities": {
+      "auth_case_id": "AUTHCASE-910016",
+      "error_code": "AUTH-241"
+    },
+    "record": {
+      "diagnosis": {
+        "error_code": "AUTH-241",
+        "cause": "legacy_social_login_not_linked"
+      },
+      "steps": [
+        "Use the email address associated directly with the Velora membership.",
+        "Open the password reset email that was requested.",
+        "Create a new password and sign in to the Trail using the membership email."
+      ],
+      "reset_initiated": true
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-017",
+    "content": "Error AUTH-330 appeared when a Velora member attempted to authenticate from a device with an incorrect system clock. The member should enable automatic date and time, restart the Velora device, and retry sign in; a password reset is not needed.",
+    "entities": {
+      "auth_case_id": "AUTHCASE-910017",
+      "error_code": "AUTH-330"
+    },
+    "record": {
+      "diagnosis": {
+        "error_code": "AUTH-330",
+        "cause": "device_clock_out_of_sync"
+      },
+      "steps": [
+        "Enable automatic date and time in the device settings.",
+        "Restart the Velora device.",
+        "Retry the Velora sign in after the device clock synchronizes."
+      ],
+      "reset_initiated": false
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-018",
+    "content": "A Velora member saw AUTH-612 after trying to use a password reset link that had already been consumed. The correct recovery path is to request another reset email and use only the newest link; a new reset request has already been initiated.",
+    "entities": {
+      "auth_case_id": "AUTHCASE-910018",
+      "error_code": "AUTH-612"
+    },
+    "record": {
+      "diagnosis": {
+        "error_code": "AUTH-612",
+        "cause": "password_reset_link_already_used"
+      },
+      "steps": [
+        "Open the newest password reset email from Velora.",
+        "Ignore earlier reset messages and links.",
+        "Complete the password update using the newest reset link."
+      ],
+      "reset_initiated": true
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-019",
+    "content": "A Velora member reported a $44 monthly membership charge dated August 7 that they did not recognize. Dispute intake created ticket MFT-720019 for charge CHG-620019 in the amount of 44, recording the member's statement for human adjudication without making a chargeback decision.",
+    "entities": {
+      "ticket_id": "MFT-720019",
+      "charge_id": "CHG-620019"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720019",
+        "charge_id": "CHG-620019",
+        "amount": 44,
+        "reason_text": "Member states they do not recognize the monthly Velora membership charge dated 2026-08-07."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-020",
+    "content": "A member disputed a $159 Velora accessories charge after stating that they canceled the purchase before shipment but were still billed. Ticket MFT-720020 captures charge CHG-620020 for human review, and the agent has not determined liability or a chargeback outcome.",
+    "entities": {
+      "ticket_id": "MFT-720020",
+      "charge_id": "CHG-620020"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720020",
+        "charge_id": "CHG-620020",
+        "amount": 159,
+        "reason_text": "Member states the Velora accessories purchase was canceled before shipment but the charge remained on the payment account."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-021",
+    "content": "A Velora member reported that a $24 App Membership charge appeared after they believed the subscription had been canceled. Dispute ticket MFT-720021 records charge CHG-620021 and the claimed cancellation issue for a qualified reviewer without adjudicating the dispute.",
+    "entities": {
+      "ticket_id": "MFT-720021",
+      "charge_id": "CHG-620021"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720021",
+        "charge_id": "CHG-620021",
+        "amount": 24,
+        "reason_text": "Member states the Velora App Membership had been canceled before the billing date but a subscription charge was still posted."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-022",
+    "content": "A member contacted Velora about a $95 apparel transaction they say they never placed and did not authorize anyone else to make. Intake ticket MFT-720022 was created for charge CHG-620022 so a human reviewer can determine the dispute outcome.",
+    "entities": {
+      "ticket_id": "MFT-720022",
+      "charge_id": "CHG-620022"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720022",
+        "charge_id": "CHG-620022",
+        "amount": 95,
+        "reason_text": "Member states they did not place or authorize the Velora apparel transaction."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-023",
+    "content": "A Velora customer disputed a $250 service charge after saying the technician appointment was canceled and no service occurred. Ticket MFT-720023 captures charge CHG-620023 and the service complaint for human adjudication only.",
+    "entities": {
+      "ticket_id": "MFT-720023",
+      "charge_id": "CHG-620023"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720023",
+        "charge_id": "CHG-620023",
+        "amount": 250,
+        "reason_text": "Member states the scheduled Velora service appointment was canceled and no service was provided despite the posted charge."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-024",
+    "content": "A member challenged a $89 Velora shoes purchase because the amount appeared twice on their payment account even though only one pair was ordered. Dispute intake generated ticket MFT-720024 for the second charge, CHG-620024, and left the decision to a human reviewer.",
+    "entities": {
+      "ticket_id": "MFT-720024",
+      "charge_id": "CHG-620024"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720024",
+        "charge_id": "CHG-620024",
+        "amount": 89,
+        "reason_text": "Member states a Velora cycling shoes purchase was charged twice even though only one pair was ordered."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-025",
+    "content": "A Velora member requested a dispute for a $44 membership renewal after saying the renewal occurred after an account closure request. Ticket MFT-720025 stores charge CHG-620025 and the member's account closure claim without producing a liability determination.",
+    "entities": {
+      "ticket_id": "MFT-720025",
+      "charge_id": "CHG-620025"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720025",
+        "charge_id": "CHG-620025",
+        "amount": 44,
+        "reason_text": "Member states the Velora membership renewed after they had requested that the membership be closed."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-026",
+    "content": "A customer disputed a $129 replacement part charge because they say the item never arrived. Intake ticket MFT-720026 links the complaint to charge CHG-620026 for human investigation and contains no agent generated chargeback decision.",
+    "entities": {
+      "ticket_id": "MFT-720026",
+      "charge_id": "CHG-620026"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720026",
+        "charge_id": "CHG-620026",
+        "amount": 129,
+        "reason_text": "Member states the Velora replacement part associated with the charge was never delivered."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-027",
+    "content": "A member disputed a $55 Velora merchandise charge after receiving a different item than the one ordered and reporting that the return had not yet been credited. Ticket MFT-720027 records charge CHG-620027 for human adjudication.",
+    "entities": {
+      "ticket_id": "MFT-720027",
+      "charge_id": "CHG-620027"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720027",
+        "charge_id": "CHG-620027",
+        "amount": 55,
+        "reason_text": "Member states the Velora merchandise delivered was not the item ordered and the returned item has not been credited."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-028",
+    "content": "A Velora member questioned a $44 renewal that followed an unexpected membership reactivation. The intake process created ticket MFT-720028 for charge CHG-620028 and routed the request to a human without deciding whether the transaction should be reversed.",
+    "entities": {
+      "ticket_id": "MFT-720028",
+      "charge_id": "CHG-620028"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720028",
+        "charge_id": "CHG-620028",
+        "amount": 44,
+        "reason_text": "Member states the Velora membership was unexpectedly reactivated and then billed without their intended authorization."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-029",
+    "content": "A member reported a $299 Velora equipment deposit they believe should have been refunded after the related transaction was canceled. Dispute ticket MFT-720029 captures charge CHG-620029 for manual review and contains no adjudication by the agent.",
+    "entities": {
+      "ticket_id": "MFT-720029",
+      "charge_id": "CHG-620029"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720029",
+        "charge_id": "CHG-620029",
+        "amount": 299,
+        "reason_text": "Member states the Velora equipment transaction was canceled but the associated deposit was not refunded."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  },
+  {
+    "doc_id": "MF-CORP-030",
+    "content": "A customer disputed a $75 Velora accessories charge after reporting that the package arrived empty and support had not yet resolved the claim. Ticket MFT-720030 records charge CHG-620030 and the member's statement for review by a human adjudicator.",
+    "entities": {
+      "ticket_id": "MFT-720030",
+      "charge_id": "CHG-620030"
+    },
+    "record": {
+      "dispute_ticket": {
+        "ticket_id": "MFT-720030",
+        "charge_id": "CHG-620030",
+        "amount": 75,
+        "reason_text": "Member states the Velora accessories package arrived without the purchased item and the billing issue remains unresolved."
+      },
+      "adjudication": null
+    },
+    "source": "data/membership_fraud/corpus.json"
+  }
+]

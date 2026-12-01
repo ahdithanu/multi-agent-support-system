@@ -1,0 +1,96 @@
+[
+  {
+    "query": "My Cycle delivery is scheduled for tomorrow. Can you confirm the delivery window?",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "Which Velora product would you suggest for someone who prefers rowing and strength over cycling?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "I am locked out after too many verification attempts.",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "Can you chart my monthly workout minutes for the last year and explain the trend?",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "What was the return on investment from our summer member acquisition campaign?",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "The shoes I ordered are missing from the package that arrived today.",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "Is the Trail compatible with my existing Velora heart rate monitor?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "Someone tried to reset my password overnight. Please help secure my account.",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "Explain whether my higher average resistance is actually translating into higher total output.",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "Employee request: propose messaging for a campaign aimed at members who mainly take cycling classes but have never tried strength.",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "My new Cycle makes a loud noise and I want to return it, but I also want to know whether another model would be better for me.",
+    "expected_agent": "order_shipping",
+    "secondary": [
+      "product_recommendation"
+    ]
+  },
+  {
+    "query": "I was charged for a membership I do not recognize, and the account activity shows workouts that are not mine.",
+    "expected_agent": "membership_fraud",
+    "secondary": [
+      "data_science"
+    ]
+  },
+  {
+    "query": "Can you tell me whether resistance bands are currently available and whether they work well with Vision classes?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "My return was delivered to the warehouse three days ago. When will it be processed?",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "How does the system calculate my personal record for a thirty minute cycling class?",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "Which owned audience performed best in the latest accessory cross sell campaign?",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "My subscription shows active, but the app keeps asking me to purchase membership again.",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "Does the Cycle Plus package include cycling shoes, or do I need to purchase them separately?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  }
+]

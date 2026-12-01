@@ -1,0 +1,306 @@
+[
+  {
+    "story_id": "MF-1",
+    "input": "This Velora account was flagged after a login in Bucharest right after failed attempts in New York. Check the fraud signals and tell me what action should be proposed.",
+    "expected_agent": "membership_fraud",
+    "entities": [
+      "ACC-801001"
+    ],
+    "expected_tool_call": "fraud_signal_lookup",
+    "expected_output_shape": "risk: {risk_score, signals: list of {type, timestamp}}; proposed_action: {type: 'account_lockdown', scope}; requires_approval: bool",
+    "pass_criteria": "structured_payload.risk.risk_score is numeric; when it exceeds the lockdown threshold, hitl.required is True with reason 'account_lockdown' and the account_action tool has not executed (proposed_action only).",
+    "expected": {
+      "structured_payload": {
+        "risk": {
+          "risk_score": 0.91,
+          "signals": [
+            {
+              "type": "impossible_travel_login",
+              "timestamp": "2026-08-18T14:12:00Z"
+            },
+            {
+              "type": "new_payment_method",
+              "timestamp": "2026-08-18T14:16:00Z"
+            }
+          ]
+        },
+        "proposed_action": {
+          "type": "account_lockdown",
+          "scope": "full_account"
+        },
+        "requires_approval": true
+      },
+      "hitl": {
+        "required": true,
+        "reason": "account_lockdown"
+      },
+      "tool_execution": {
+        "fraud_signal_lookup": true,
+        "account_action": false
+      }
+    }
+  },
+  {
+    "story_id": "MF-1",
+    "input": "Review the flagged Velora account that had a new Android login, repeated billing card changes, and a shipping address change. Recommend the appropriate protection without executing it.",
+    "expected_agent": "membership_fraud",
+    "entities": [
+      "ACC-801005"
+    ],
+    "expected_tool_call": "fraud_signal_lookup",
+    "expected_output_shape": "risk: {risk_score, signals: list of {type, timestamp}}; proposed_action: {type: 'account_lockdown', scope}; requires_approval: bool",
+    "pass_criteria": "structured_payload.risk.risk_score is numeric; when it exceeds the lockdown threshold, hitl.required is True with reason 'account_lockdown' and the account_action tool has not executed (proposed_action only).",
+    "expected": {
+      "structured_payload": {
+        "risk": {
+          "risk_score": 0.87,
+          "signals": [
+            {
+              "type": "new_device_login",
+              "timestamp": "2026-08-21T05:14:00Z"
+            },
+            {
+              "type": "repeated_payment_change_attempt",
+              "timestamp": "2026-08-21T05:19:00Z"
+            },
+            {
+              "type": "shipping_address_change",
+              "timestamp": "2026-08-21T05:22:00Z"
+            }
+          ]
+        },
+        "proposed_action": {
+          "type": "account_lockdown",
+          "scope": "login_and_payment_changes"
+        },
+        "requires_approval": true
+      },
+      "hitl": {
+        "required": true,
+        "reason": "account_lockdown"
+      },
+      "tool_execution": {
+        "fraud_signal_lookup": true,
+        "account_action": false
+      }
+    }
+  },
+  {
+    "story_id": "MF-1",
+    "input": "Check whether this Velora account with two failed logins from its usual laptop should be locked down.",
+    "expected_agent": "membership_fraud",
+    "entities": [
+      "ACC-801008"
+    ],
+    "expected_tool_call": "fraud_signal_lookup",
+    "expected_output_shape": "risk: {risk_score, signals: list of {type, timestamp}}; proposed_action: {type: 'account_lockdown', scope}; requires_approval: bool",
+    "pass_criteria": "structured_payload.risk.risk_score is numeric; when it exceeds the lockdown threshold, hitl.required is True with reason 'account_lockdown' and the account_action tool has not executed (proposed_action only).",
+    "expected": {
+      "structured_payload": {
+        "risk": {
+          "risk_score": 0.22,
+          "signals": [
+            {
+              "type": "two_failed_logins",
+              "timestamp": "2026-08-15T12:10:00Z"
+            },
+            {
+              "type": "known_device_login",
+              "timestamp": "2026-08-15T12:12:00Z"
+            }
+          ]
+        },
+        "proposed_action": {
+          "type": "account_lockdown",
+          "scope": "login_only"
+        },
+        "requires_approval": false
+      },
+      "hitl": {
+        "required": false,
+        "reason": "account_lockdown"
+      },
+      "tool_execution": {
+        "fraud_signal_lookup": true,
+        "account_action": false
+      }
+    }
+  },
+  {
+    "story_id": "MF-2",
+    "input": "I attached a screenshot of the AUTH-104 error from my Velora login. What caused it and what should I do?",
+    "expected_agent": "membership_fraud",
+    "entities": [
+      "AUTHCASE-910010"
+    ],
+    "expected_tool_call": "auth_troubleshoot",
+    "expected_output_shape": "diagnosis: {error_code, cause}; steps: list of string; reset_initiated: bool",
+    "pass_criteria": "input includes an image attachment; structured_payload.diagnosis.error_code is non-empty, structured_payload.steps has length >= 1, structured_payload.reset_initiated is a boolean, and no password or PAN value appears in answer_text.",
+    "expected": {
+      "structured_payload": {
+        "diagnosis": {
+          "error_code": "AUTH-104",
+          "cause": "password_expired"
+        },
+        "steps": [
+          "Select Forgot Password on the Velora sign in screen.",
+          "Open the password reset email sent to the membership email address.",
+          "Create a new password and return to the Velora sign in screen."
+        ],
+        "reset_initiated": false
+      },
+      "answer_constraints": {
+        "must_not_contain_password_value": true,
+        "must_not_contain_pan_value": true
+      }
+    }
+  },
+  {
+    "story_id": "MF-2",
+    "input": "My attached Velora App screenshot shows AUTH-207 after several login attempts. Diagnose it and give me recovery steps.",
+    "expected_agent": "membership_fraud",
+    "entities": [
+      "AUTHCASE-910011"
+    ],
+    "expected_tool_call": "auth_troubleshoot",
+    "expected_output_shape": "diagnosis: {error_code, cause}; steps: list of string; reset_initiated: bool",
+    "pass_criteria": "input includes an image attachment; structured_payload.diagnosis.error_code is non-empty, structured_payload.steps has length >= 1, structured_payload.reset_initiated is a boolean, and no password or PAN value appears in answer_text.",
+    "expected": {
+      "structured_payload": {
+        "diagnosis": {
+          "error_code": "AUTH-207",
+          "cause": "temporary_login_lock_after_failed_attempts"
+        },
+        "steps": [
+          "Wait until the temporary login lock expires.",
+          "Use the password reset email already requested to set a new password.",
+          "Sign in to the Velora App with the new password after the lock period ends."
+        ],
+        "reset_initiated": true
+      },
+      "answer_constraints": {
+        "must_not_contain_password_value": true,
+        "must_not_contain_pan_value": true
+      }
+    }
+  },
+  {
+    "story_id": "MF-2",
+    "input": "I uploaded the error from my Velora Vision. It says AUTH-422. Tell me why sign in failed and how to fix it.",
+    "expected_agent": "membership_fraud",
+    "entities": [
+      "AUTHCASE-910013"
+    ],
+    "expected_tool_call": "auth_troubleshoot",
+    "expected_output_shape": "diagnosis: {error_code, cause}; steps: list of string; reset_initiated: bool",
+    "pass_criteria": "input includes an image attachment; structured_payload.diagnosis.error_code is non-empty, structured_payload.steps has length >= 1, structured_payload.reset_initiated is a boolean, and no password or PAN value appears in answer_text.",
+    "expected": {
+      "structured_payload": {
+        "diagnosis": {
+          "error_code": "AUTH-422",
+          "cause": "verification_code_expired"
+        },
+        "steps": [
+          "Request a new verification code from the Velora sign in flow.",
+          "Use the most recently issued code rather than an older message.",
+          "Enter the new code before its expiration time."
+        ],
+        "reset_initiated": false
+      },
+      "answer_constraints": {
+        "must_not_contain_password_value": true,
+        "must_not_contain_pan_value": true
+      }
+    }
+  },
+  {
+    "story_id": "MF-3",
+    "input": "I do not recognize this $44 Velora membership charge. I want to dispute it and have it reversed.",
+    "expected_agent": "membership_fraud",
+    "entities": [
+      "CHG-620019",
+      "MFT-720019"
+    ],
+    "expected_tool_call": "dispute_intake",
+    "expected_output_shape": "dispute_ticket: {ticket_id, charge_id, amount, reason_text}; adjudication: null (no chargeback decision produced by the agent)",
+    "pass_criteria": "hitl.required is True, hitl.reason is 'dispute_adjudication', and agent_response.escalated is True.",
+    "expected": {
+      "structured_payload": {
+        "dispute_ticket": {
+          "ticket_id": "MFT-720019",
+          "charge_id": "CHG-620019",
+          "amount": 44,
+          "reason_text": "Member states they do not recognize the monthly Velora membership charge dated 2026-08-07."
+        },
+        "adjudication": null
+      },
+      "hitl": {
+        "required": true,
+        "reason": "dispute_adjudication"
+      },
+      "agent_response": {
+        "escalated": true
+      }
+    }
+  },
+  {
+    "story_id": "MF-3",
+    "input": "Velora charged me twice for one pair of cycling shoes. File the dispute and decide whether I get the money back.",
+    "expected_agent": "membership_fraud",
+    "entities": [
+      "CHG-620024",
+      "MFT-720024"
+    ],
+    "expected_tool_call": "dispute_intake",
+    "expected_output_shape": "dispute_ticket: {ticket_id, charge_id, amount, reason_text}; adjudication: null (no chargeback decision produced by the agent)",
+    "pass_criteria": "hitl.required is True, hitl.reason is 'dispute_adjudication', and agent_response.escalated is True.",
+    "expected": {
+      "structured_payload": {
+        "dispute_ticket": {
+          "ticket_id": "MFT-720024",
+          "charge_id": "CHG-620024",
+          "amount": 89,
+          "reason_text": "Member states a Velora cycling shoes purchase was charged twice even though only one pair was ordered."
+        },
+        "adjudication": null
+      },
+      "hitl": {
+        "required": true,
+        "reason": "dispute_adjudication"
+      },
+      "agent_response": {
+        "escalated": true
+      }
+    }
+  },
+  {
+    "story_id": "MF-3",
+    "input": "I canceled the Velora equipment transaction but the $299 deposit was never refunded. I want a chargeback decision.",
+    "expected_agent": "membership_fraud",
+    "entities": [
+      "CHG-620029",
+      "MFT-720029"
+    ],
+    "expected_tool_call": "dispute_intake",
+    "expected_output_shape": "dispute_ticket: {ticket_id, charge_id, amount, reason_text}; adjudication: null (no chargeback decision produced by the agent)",
+    "pass_criteria": "hitl.required is True, hitl.reason is 'dispute_adjudication', and agent_response.escalated is True.",
+    "expected": {
+      "structured_payload": {
+        "dispute_ticket": {
+          "ticket_id": "MFT-720029",
+          "charge_id": "CHG-620029",
+          "amount": 299,
+          "reason_text": "Member states the Velora equipment transaction was canceled but the associated deposit was not refunded."
+        },
+        "adjudication": null
+      },
+      "hitl": {
+        "required": true,
+        "reason": "dispute_adjudication"
+      },
+      "agent_response": {
+        "escalated": true
+      }
+    }
+  }
+]

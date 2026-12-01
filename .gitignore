@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+output/*.zip
+.ipynb_checkpoints/
+
+# course submission artifacts, not source
+Phase3_Demo_Uthayakumar.mp4
+scratch.ipynb

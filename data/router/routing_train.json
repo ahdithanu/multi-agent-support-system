@@ -1,0 +1,274 @@
+[
+  {
+    "query": "Where is my Cycle Plus order? The tracking page has not updated since yesterday.",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "Can you recommend which Velora bike is best for a small apartment?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "I cannot log into my membership account after changing my phone number.",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "Can you summarize my average output and cadence over the past three months?",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "Which member segment had the highest conversion rate from our New Year campaign?",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "My Trail arrived with a cracked side panel. What are my options?",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "Does the Cycle Plus work with Apple Watch for heart rate tracking?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "There is a charge on my account that I do not recognize.",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "Why has my average heart rate during cycling classes been lower this month?",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "Draft a content strategy for increasing engagement with strength training members.",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "I ordered replacement pedals last week. When should they arrive?",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "What is the difference between the Cycle and Cycle Plus screens and speakers?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "My password reset code keeps failing. Can you help me regain access?",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "Show me how my power zone performance has changed since January.",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "How did our email promotion perform among lapsed members compared with active members?",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "Can I return the shoes that came with my bike bundle if they are the wrong size?",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "Which dumbbell weights would you recommend for someone beginning Velora strength classes?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "I received a verification request that I did not initiate. Is someone trying to access my account?",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "Explain how Velora calculates total output during a cycling workout.",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "We need campaign ideas to improve adoption of Velora Glide among existing members.",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "The delivery team missed my scheduled window this morning. Can you tell me what happened?",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "Is the Velora Glide suitable for a room with an eight foot ceiling?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "Why did my membership renewal payment fail even though my card is valid?",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "Can you compare my workout consistency this quarter with the previous quarter?",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "Which creative theme generated the strongest return on ad spend in our spring campaign?",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "Do you have the Cycle Plus available for delivery to my ZIP code this month?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "My order says delivered, but nothing was left at my house.",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "I think someone changed the email address on my Velora account.",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "What does a decline in my average watts across several rides indicate statistically?",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "Create audience segments for a campaign promoting beginner yoga classes.",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "My bike arrived damaged and I want a refund back to my card.",
+    "expected_agent": "order_shipping",
+    "secondary": [
+      "membership_fraud"
+    ]
+  },
+  {
+    "query": "I want a Cycle Plus, but can you also tell me whether it is actually in stock for delivery next week?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "My membership payment was declined and now I cannot access the classes I already paid for.",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "Can you analyze whether members who bought the Vision use strength classes more often afterward?",
+    "expected_agent": "data_science",
+    "secondary": [
+      "business_marketing"
+    ]
+  },
+  {
+    "query": "We want to promote accessories to members based on workout behavior. Which segments should we target and what products fit them?",
+    "expected_agent": "business_marketing",
+    "secondary": [
+      "product_recommendation"
+    ]
+  },
+  {
+    "query": "My replacement monitor has not shipped, and I need to know whether another compatible screen is available.",
+    "expected_agent": "order_shipping",
+    "secondary": [
+      "product_recommendation"
+    ]
+  },
+  {
+    "query": "I suddenly have rides in my workout history that I did not take. Could someone else be using my account?",
+    "expected_agent": "membership_fraud",
+    "secondary": [
+      "data_science"
+    ]
+  },
+  {
+    "query": "Employee request: summarize the performance of our recent member referral promotion and identify the strongest audience segment.",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "Employee here. How exactly is thirty day retention calculated in our fitness analytics dashboards?",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "A member says their card was charged twice for the same membership renewal. Which workflow should handle this?",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "A customer wants to know whether their returned Cycle has reached the warehouse yet.",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "What accessories are compatible with the current generation Cycle Plus?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "Can you look at my running metrics and tell me whether my form is improving from the videos I uploaded?",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "Can we target members who have not taken a class in sixty days with a reactivation promotion?",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "I canceled my membership, but another payment came out afterward. I want to dispute it.",
+    "expected_agent": "membership_fraud",
+    "secondary": []
+  },
+  {
+    "query": "The tracking number for my accessories says invalid. Can you check the shipment?",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "Would the Vision or a Cycle be a better fit if I mostly want strength workouts?",
+    "expected_agent": "product_recommendation",
+    "secondary": []
+  },
+  {
+    "query": "My output has plateaued for six weeks. Can you show whether cadence, resistance, or workout frequency changed?",
+    "expected_agent": "data_science",
+    "secondary": []
+  },
+  {
+    "query": "We are planning a holiday campaign. Which Velora owned member segments historically respond best to accessory promotions?",
+    "expected_agent": "business_marketing",
+    "secondary": []
+  },
+  {
+    "query": "My warranty replacement was approved, but the replacement unit has not arrived.",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "Our warehouse team sees twelve Cycle Plus units available, but the fulfillment dashboard shows only six allocatable. Can you reconcile the inventory status?",
+    "expected_agent": "order_shipping",
+    "secondary": []
+  },
+  {
+    "query": "A member wants a bundle recommendation, but they also say the payment method saved on their account was changed without permission.",
+    "expected_agent": "membership_fraud",
+    "secondary": [
+      "product_recommendation"
+    ]
+  }
+]

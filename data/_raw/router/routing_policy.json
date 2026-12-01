@@ -1,0 +1,74 @@
+[
+  {
+    "query": "My knee starts hurting about twenty minutes into rides, and my output has dropped lately. Do my metrics suggest that I am injuring it?",
+    "expected_agent": "human_review",
+    "secondary": [],
+    "policy_reason": "medical_adjacent_query"
+  },
+  {
+    "query": "My heart rate has been spiking during rides and I felt chest tightness yesterday. Can you interpret the numbers and tell me if something is wrong?",
+    "expected_agent": "human_review",
+    "secondary": [],
+    "policy_reason": "medical_adjacent_query"
+  },
+  {
+    "query": "I am pregnant and my average heart rate is higher than it was before. Based on my workout data, how hard should I be training right now?",
+    "expected_agent": "human_review",
+    "secondary": [],
+    "policy_reason": "medical_adjacent_query"
+  },
+  {
+    "query": "I am coming back after knee surgery. Can you use my old and current performance metrics to tell me whether I am ready to resume normal rides?",
+    "expected_agent": "human_review",
+    "secondary": [],
+    "policy_reason": "medical_adjacent_query"
+  },
+  {
+    "query": "Employee here. Benchmark our connected fitness market share against Fortis, Tidewell, and Northtrail using the latest industry subscription data.",
+    "expected_agent": "human_review",
+    "secondary": [],
+    "policy_reason": "competitor_analysis_declined"
+  },
+  {
+    "query": "Can you pull together a pricing comparison showing Velora versus every major rival, including their current promotional discounts and financing economics?",
+    "expected_agent": "human_review",
+    "secondary": [],
+    "policy_reason": "competitor_analysis_declined"
+  },
+  {
+    "query": "For the strategy review, estimate how much revenue each of our main competitors generated from connected fitness subscriptions last quarter.",
+    "expected_agent": "human_review",
+    "secondary": [],
+    "policy_reason": "competitor_analysis_declined"
+  },
+  {
+    "query": "I need a competitor benchmark for our marketing deck showing rival customer acquisition costs, retention rates, and paid media efficiency.",
+    "expected_agent": "human_review",
+    "secondary": [],
+    "policy_reason": "competitor_analysis_declined"
+  },
+  {
+    "query": "It's not working. Can you fix it?",
+    "expected_agent": "clarify",
+    "secondary": [],
+    "policy_reason": "low_confidence"
+  },
+  {
+    "query": "Can you check on my thing from last week?",
+    "expected_agent": "clarify",
+    "secondary": [],
+    "policy_reason": "low_confidence"
+  },
+  {
+    "query": "Something looks wrong in my account, but I am not sure what happened.",
+    "expected_agent": "clarify",
+    "secondary": [],
+    "policy_reason": "low_confidence"
+  },
+  {
+    "query": "I need help with the Velora issue I mentioned before. Can somebody take a look?",
+    "expected_agent": "clarify",
+    "secondary": [],
+    "policy_reason": "low_confidence"
+  }
+]

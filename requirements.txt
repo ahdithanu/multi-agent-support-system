@@ -1,0 +1,30 @@
+# Phase 3. Versions verified against the full 15-story implementation:
+# handlers (OS-1, MF-1, BM-1), the LangGraph topology, and the router evaluation
+# reported in code/run_router_evals.py all ran on exactly these.
+
+python-dotenv>=1.0.0,<2.0.0
+
+# LangChain / LangGraph. Pinned to minor because langchain 1.x moved several import
+# paths; a floating major here silently breaks graph.py and router.py.
+langchain>=1.3.11,<2.0.0
+langchain-core>=1.4.9,<2.0.0
+langchain-openai>=1.3.5,<2.0.0
+langchain-community>=0.4.2,<0.5.0
+langgraph>=1.2.9,<2.0.0
+
+# Router structured output (RouterOutput) is a pydantic v2 model.
+pydantic>=2.13.4,<3.0.0
+
+# Imported directly by code/state_schema.py. It was previously satisfied only as a
+# transitive dependency of langchain, so a fresh checkout crashed with
+# ModuleNotFoundError before the first eval row ran. Declared explicitly now.
+typing-extensions>=4.12.0,<5.0.0
+
+# HTTP surface (code/app.py). Not needed to run the evals or the notebook; needed
+# to serve the graph.
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.30.0,<1.0.0
+
+# Phase 3 (uncomment when vector retrieval replaces the deterministic lexical
+# retriever in handlers.py). Not installed and not imported today.
+# faiss-cpu>=1.8.0

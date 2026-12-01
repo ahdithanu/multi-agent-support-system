@@ -1,0 +1,476 @@
+[
+  {
+    "doc_id": "PR-CORP-001",
+    "content": "Member MEM-40118 prefers high-cadence cycling and longer endurance classes. Recommendations use recent class history CLS-71021 and CLS-71384 to prioritize compatible accessories and recovery products.",
+    "entities": { "member_id": "MEM-40118" },
+    "record": {
+      "recommendations": [
+        { "product_id": "PRD-CLEAT-021", "name": "Velora Cycling Cleats", "category": "accessories", "price": 125, "rationale": "Supports secure pedal engagement for frequent cycling sessions." },
+        { "product_id": "PRD-MAT-014", "name": "Cycle Exercise Mat", "category": "accessories", "price": 75, "rationale": "Helps protect flooring during regular high-output cycling sessions." },
+        { "product_id": "PRD-ROLLER-033", "name": "Recovery Foam Roller", "category": "recovery", "price": 45, "rationale": "Fits a training pattern with repeated endurance sessions and post-ride recovery needs." }
+      ],
+      "based_on": {
+        "preferences": ["high-cadence cycling", "endurance classes", "post-ride recovery"],
+        "history_refs": ["CLS-71021", "CLS-71384"]
+      }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-002",
+    "content": "Member MEM-40207 favors strength cross-training and low-impact recovery after cycling. Recommendations reference CLS-73014 and CLS-73421 and emphasize equipment that supports mixed workouts.",
+    "entities": { "member_id": "MEM-40207" },
+    "record": {
+      "recommendations": [
+        { "product_id": "PRD-DUMBBELL-018", "name": "Velora Dumbbells", "category": "equipment", "price": 95, "rationale": "Matches the member's repeated strength cross-training preference." },
+        { "product_id": "PRD-BAND-027", "name": "Resistance Band Set", "category": "equipment", "price": 70, "rationale": "Adds portable resistance options for mixed strength sessions." },
+        { "product_id": "PRD-ROLLER-033", "name": "Recovery Foam Roller", "category": "recovery", "price": 45, "rationale": "Supports recovery following combined cycling and strength activity." }
+      ],
+      "based_on": {
+        "preferences": ["strength cross-training", "low-impact recovery", "mixed workouts"],
+        "history_refs": ["CLS-73014", "CLS-73421"]
+      }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-003",
+    "content": "Member MEM-40331 frequently takes power-zone rides and prefers performance-focused cycling gear. Recommendations use CLS-75001 and CLS-75322 as history references.",
+    "entities": { "member_id": "MEM-40331" },
+    "record": {
+      "recommendations": [
+        { "product_id": "PRD-CLEAT-021", "name": "Velora Cycling Cleats", "category": "accessories", "price": 125, "rationale": "Provides stable pedal engagement for repeated power-zone riding." },
+        { "product_id": "PRD-SHOE-041", "name": "Velora Cycling Shoes", "category": "apparel", "price": 145, "rationale": "Matches a performance-oriented cycling routine and frequent clipped-in rides." }
+      ],
+      "based_on": {
+        "preferences": ["power-zone rides", "performance cycling", "clipped-in riding"],
+        "history_refs": ["CLS-75001", "CLS-75322"]
+      }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-004",
+    "content": "Member MEM-40456 prefers short cycling sessions and convenient hydration during workouts. Recommendations reference CLS-77011 and CLS-77509.",
+    "entities": { "member_id": "MEM-40456" },
+    "record": {
+      "recommendations": [
+        { "product_id": "PRD-BOTTLE-009", "name": "Velora Water Bottle", "category": "accessories", "price": 28, "rationale": "Provides convenient hydration access during frequent short rides." },
+        { "product_id": "PRD-TOWEL-012", "name": "Performance Towel Set", "category": "accessories", "price": 34, "rationale": "Fits repeated indoor cycling sessions where compact workout essentials are preferred." }
+      ],
+      "based_on": {
+        "preferences": ["short cycling sessions", "convenient hydration", "compact workout accessories"],
+        "history_refs": ["CLS-77011", "CLS-77509"]
+      }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-005",
+    "content": "Member MEM-40592 prefers recovery sessions and lower-intensity mobility work. Recommendations use CLS-78120 and CLS-78661 to emphasize recovery-oriented products.",
+    "entities": { "member_id": "MEM-40592" },
+    "record": {
+      "recommendations": [
+        { "product_id": "PRD-ROLLER-033", "name": "Recovery Foam Roller", "category": "recovery", "price": 45, "rationale": "Directly supports the member's recovery and mobility preference." },
+        { "product_id": "PRD-BAND-027", "name": "Resistance Band Set", "category": "equipment", "price": 70, "rationale": "Adds controlled resistance options for mobility-focused sessions." }
+      ],
+      "based_on": {
+        "preferences": ["recovery sessions", "mobility work", "lower-intensity training"],
+        "history_refs": ["CLS-78120", "CLS-78661"]
+      }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-006",
+    "content": "Member MEM-40614 trains frequently and prefers an organized home cycling setup. Recommendations reference CLS-80101 and CLS-80672 and prioritize setup accessories.",
+    "entities": { "member_id": "MEM-40614" },
+    "record": {
+      "recommendations": [
+        { "product_id": "PRD-MAT-014", "name": "Cycle Exercise Mat", "category": "accessories", "price": 75, "rationale": "Supports a dedicated home cycling setup used frequently." },
+        { "product_id": "PRD-BOTTLE-009", "name": "Velora Water Bottle", "category": "accessories", "price": 28, "rationale": "Adds convenient hydration to a high-frequency ride routine." },
+        { "product_id": "PRD-TOWEL-012", "name": "Performance Towel Set", "category": "accessories", "price": 34, "rationale": "Complements a frequently used indoor cycling station." }
+      ],
+      "based_on": {
+        "preferences": ["organized home setup", "frequent cycling", "ride essentials"],
+        "history_refs": ["CLS-80101", "CLS-80672"]
+      }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-007",
+    "content": "Member MEM-40783 has shifted toward shorter workouts and light strength sessions. Recommendations use CLS-82015 and CLS-82549 and favor versatile products that require little setup.",
+    "entities": { "member_id": "MEM-40783" },
+    "record": {
+      "recommendations": [
+        { "product_id": "PRD-BAND-027", "name": "Resistance Band Set", "category": "equipment", "price": 70, "rationale": "Provides versatile resistance for shorter strength sessions." },
+        { "product_id": "PRD-DUMBBELL-018", "name": "Velora Dumbbells", "category": "equipment", "price": 95, "rationale": "Supports quick strength workouts with minimal setup." }
+      ],
+      "based_on": {
+        "preferences": ["short workouts", "light strength", "minimal setup"],
+        "history_refs": ["CLS-82015", "CLS-82549"]
+      }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-008",
+    "content": "Member MEM-40826 prefers structured power-zone training and consistent cycling equipment. Recommendations reference CLS-84007 and CLS-84512.",
+    "entities": { "member_id": "MEM-40826" },
+    "record": {
+      "recommendations": [
+        { "product_id": "PRD-SHOE-041", "name": "Velora Cycling Shoes", "category": "apparel", "price": 145, "rationale": "Matches frequent structured cycling and consistent clipped-in training." },
+        { "product_id": "PRD-CLEAT-021", "name": "Velora Cycling Cleats", "category": "accessories", "price": 125, "rationale": "Complements cycling shoes for repeated power-zone sessions." },
+        { "product_id": "PRD-BOTTLE-009", "name": "Velora Water Bottle", "category": "accessories", "price": 28, "rationale": "Supports hydration during longer structured rides." }
+      ],
+      "based_on": {
+        "preferences": ["structured power-zone training", "consistent cycling equipment", "longer rides"],
+        "history_refs": ["CLS-84007", "CLS-84512"]
+      }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-009",
+    "content": "Member MEM-40944 prefers high-tempo cycling and lightweight workout apparel. Recommendations use CLS-86109 and CLS-86628 to match that training style.",
+    "entities": { "member_id": "MEM-40944" },
+    "record": {
+      "recommendations": [
+        { "product_id": "PRD-SHORT-056", "name": "Performance Training Shorts", "category": "apparel", "price": 68, "rationale": "Matches the member's preference for lightweight apparel during high-tempo sessions." },
+        { "product_id": "PRD-TOWEL-012", "name": "Performance Towel Set", "category": "accessories", "price": 34, "rationale": "Complements repeated high-tempo indoor workouts." }
+      ],
+      "based_on": {
+        "preferences": ["high-tempo cycling", "lightweight apparel", "indoor training"],
+        "history_refs": ["CLS-86109", "CLS-86628"]
+      }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-010",
+    "content": "Member MEM-41005 prefers lower-impact sessions and simple recovery tools after workouts. Recommendations reference CLS-87501 and CLS-88013.",
+    "entities": { "member_id": "MEM-41005" },
+    "record": {
+      "recommendations": [
+        { "product_id": "PRD-ROLLER-033", "name": "Recovery Foam Roller", "category": "recovery", "price": 45, "rationale": "Supports the member's preference for simple post-workout recovery." },
+        { "product_id": "PRD-TOWEL-012", "name": "Performance Towel Set", "category": "accessories", "price": 34, "rationale": "Provides a practical accessory for recurring low-impact workouts." },
+        { "product_id": "PRD-BOTTLE-009", "name": "Velora Water Bottle", "category": "accessories", "price": 28, "rationale": "Adds convenient hydration to lower-intensity sessions." }
+      ],
+      "based_on": {
+        "preferences": ["lower-impact sessions", "simple recovery", "practical accessories"],
+        "history_refs": ["CLS-87501", "CLS-88013"]
+      }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-011",
+    "content": "Member MEM-42011 is checking product PRD-CLEAT-021 against a Velora Cycle+ (Gen 4). The cleats are compatible because the installed pedals support the required three-bolt cycling cleat system.",
+    "entities": { "product_id": "PRD-CLEAT-021", "member_id": "MEM-42011" },
+    "record": {
+      "compatibility": { "product_id": "PRD-CLEAT-021", "compatible": true, "reason": "The Cycle+ Gen 4 pedal system supports the required three-bolt cycling cleat interface." },
+      "detected_equipment": "Velora Cycle+ (Gen 4)",
+      "specs": { "cleat_pattern": "three-bolt", "pedal_interface": "Delta-compatible", "product_type": "cycling cleats" }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-012",
+    "content": "Member MEM-42022 is checking product PRD-MAT-014 for a Velora Cycle (Original). The mat is compatible because its dimensions accommodate the original Cycle footprint.",
+    "entities": { "product_id": "PRD-MAT-014", "member_id": "MEM-42022" },
+    "record": {
+      "compatibility": { "product_id": "PRD-MAT-014", "compatible": true, "reason": "The mat dimensions accommodate the footprint of the original Velora Cycle." },
+      "detected_equipment": "Velora Cycle (Original)",
+      "specs": { "length": "72 in", "width": "36 in", "surface": "non-slip" }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-013",
+    "content": "Member MEM-42033 is checking product PRD-ROLLER-033 with a Velora Trail (Gen 2). The foam roller is compatible because it is a standalone recovery product with no equipment-specific mounting requirement.",
+    "entities": { "product_id": "PRD-ROLLER-033", "member_id": "MEM-42033" },
+    "record": {
+      "compatibility": { "product_id": "PRD-ROLLER-033", "compatible": true, "reason": "The recovery roller is standalone and does not depend on equipment-specific hardware." },
+      "detected_equipment": "Velora Trail (Gen 2)",
+      "specs": { "length": "18 in", "material": "high-density foam", "mounting_required": "no" }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-014",
+    "content": "Member MEM-42044 is checking product PRD-DUMBBELL-018 against a Velora Vision setup. The dumbbells are compatible because they are free-standing strength equipment and require no proprietary attachment.",
+    "entities": { "product_id": "PRD-DUMBBELL-018", "member_id": "MEM-42044" },
+    "record": {
+      "compatibility": { "product_id": "PRD-DUMBBELL-018", "compatible": true, "reason": "The dumbbells are free-standing strength equipment and require no proprietary equipment attachment." },
+      "detected_equipment": "Velora Vision",
+      "specs": { "configuration": "pair", "coating": "urethane", "attachment_required": "no" }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-015",
+    "content": "Member MEM-42055 is checking product PRD-BAND-027 with a Velora Glide. The resistance bands are compatible because they operate independently of the rower frame and attachment system.",
+    "entities": { "product_id": "PRD-BAND-027", "member_id": "MEM-42055" },
+    "record": {
+      "compatibility": { "product_id": "PRD-BAND-027", "compatible": true, "reason": "The resistance bands operate independently and do not require attachment to the Velora Glide." },
+      "detected_equipment": "Velora Glide",
+      "specs": { "resistance_levels": "light, medium, heavy", "attachment_required": "no", "material": "latex blend" }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-016",
+    "content": "Member MEM-42066 is checking product PRD-SHOE-041 with a Velora Cycle+ (Gen 4). The shoes are compatible because they accept the supported three-bolt cleat configuration used by the Cycle+ pedal system.",
+    "entities": { "product_id": "PRD-SHOE-041", "member_id": "MEM-42066" },
+    "record": {
+      "compatibility": { "product_id": "PRD-SHOE-041", "compatible": true, "reason": "The cycling shoes accept the supported three-bolt cleat configuration used with Cycle+ pedals." },
+      "detected_equipment": "Velora Cycle+ (Gen 4)",
+      "specs": { "cleat_mount": "three-bolt", "closure": "ratchet and hook-and-loop", "use": "indoor cycling" }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-017",
+    "content": "Member MEM-42077 is checking product PRD-BOTTLE-009 against a Velora Glide. The bottle is not compatible with the detected equipment because its locking base is designed for the Cycle+ bottle holder and does not fit the Glide console mount.",
+    "entities": { "product_id": "PRD-BOTTLE-009", "member_id": "MEM-42077" },
+    "record": {
+      "compatibility": { "product_id": "PRD-BOTTLE-009", "compatible": false, "reason": "This bottle uses a locking base designed for the Cycle+ bottle holder and does not fit the Velora Glide console mount." },
+      "detected_equipment": "Velora Glide",
+      "specs": { "capacity": "24 oz", "base_type": "Cycle+ locking base", "mount_type": "Cycle+ bottle holder" }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-018",
+    "content": "Member MEM-42088 is checking product PRD-TOWEL-012 with a Velora Cycle+ (Gen 4). The towel set is not compatible with the requested magnetic console storage because these towels do not include the magnetic tabs required by that Cycle+ accessory mount.",
+    "entities": { "product_id": "PRD-TOWEL-012", "member_id": "MEM-42088" },
+    "record": {
+      "compatibility": { "product_id": "PRD-TOWEL-012", "compatible": false, "reason": "The towel set lacks the magnetic tabs required by the Cycle+ magnetic console storage accessory." },
+      "detected_equipment": "Velora Cycle+ (Gen 4)",
+      "specs": { "quantity": "3 towels", "material": "microfiber", "magnetic_tabs": "not included" }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-019",
+    "content": "Member MEM-42099 is checking product PRD-SHORT-056 for use with a Velora Cycle (Original). The shorts are not compatible with the requested integrated heart-rate pairing because this apparel model has no embedded Bluetooth heart-rate sensor.",
+    "entities": { "product_id": "PRD-SHORT-056", "member_id": "MEM-42099" },
+    "record": {
+      "compatibility": { "product_id": "PRD-SHORT-056", "compatible": false, "reason": "This apparel model has no embedded Bluetooth heart-rate sensor, so it cannot provide the requested integrated heart-rate pairing." },
+      "detected_equipment": "Velora Cycle (Original)",
+      "specs": { "fabric": "moisture-wicking polyester blend", "sensor": "none", "bluetooth_hr": "not supported" }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-020",
+    "content": "Member MEM-42110 is checking product PRD-BAR-063 against a Velora Cycle (Original). The handlebar tray is not compatible because its mounting bracket is sized for the Cycle+ Gen 4 handlebar geometry.",
+    "entities": { "product_id": "PRD-BAR-063", "member_id": "MEM-42110" },
+    "record": {
+      "compatibility": { "product_id": "PRD-BAR-063", "compatible": false, "reason": "The mounting bracket is designed for Cycle+ Gen 4 handlebar geometry and does not fit the original Velora Cycle." },
+      "detected_equipment": "Velora Cycle (Original)",
+      "specs": { "mount_geometry": "Cycle+ Gen 4", "material": "polycarbonate", "attachment": "handlebar clamp" }
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-021",
+    "content": "Bundle BND-2026-014 is designed for segment SEG-NEWBIKE-Q3 and combines first-ride cycling essentials. The proposed bundle requires publish approval before it can become customer-facing.",
+    "entities": { "bundle_id": "BND-2026-014", "segment_id": "SEG-NEWBIKE-Q3" },
+    "record": {
+      "bundle": {
+        "bundle_id": "BND-2026-014",
+        "items": [
+          { "product_id": "PRD-CLEAT-021", "qty": 1 },
+          { "product_id": "PRD-MAT-014", "qty": 1 },
+          { "product_id": "PRD-BOTTLE-009", "qty": 1 }
+        ],
+        "bundle_price": 199,
+        "margin_pct": 31,
+        "target_segment": "SEG-NEWBIKE-Q3"
+      },
+      "requires_publish_approval": true
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-022",
+    "content": "Bundle BND-2026-015 is designed for segment SEG-POWER-Q3 and combines performance-oriented cycling products. The proposed bundle requires publish approval before release.",
+    "entities": { "bundle_id": "BND-2026-015", "segment_id": "SEG-POWER-Q3" },
+    "record": {
+      "bundle": {
+        "bundle_id": "BND-2026-015",
+        "items": [
+          { "product_id": "PRD-SHOE-041", "qty": 1 },
+          { "product_id": "PRD-CLEAT-021", "qty": 1 },
+          { "product_id": "PRD-TOWEL-012", "qty": 1 }
+        ],
+        "bundle_price": 259,
+        "margin_pct": 28,
+        "target_segment": "SEG-POWER-Q3"
+      },
+      "requires_publish_approval": true
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-023",
+    "content": "Bundle BND-2026-016 targets segment SEG-STRENGTH-Q3 with compact strength equipment. The bundle requires publish approval before activation.",
+    "entities": { "bundle_id": "BND-2026-016", "segment_id": "SEG-STRENGTH-Q3" },
+    "record": {
+      "bundle": {
+        "bundle_id": "BND-2026-016",
+        "items": [
+          { "product_id": "PRD-DUMBBELL-018", "qty": 1 },
+          { "product_id": "PRD-BAND-027", "qty": 1 }
+        ],
+        "bundle_price": 149,
+        "margin_pct": 34,
+        "target_segment": "SEG-STRENGTH-Q3"
+      },
+      "requires_publish_approval": true
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-024",
+    "content": "Bundle BND-2026-017 is built for segment SEG-RECOVERY-Q3 and focuses on post-workout recovery essentials. The bundle requires publish approval before it can be published.",
+    "entities": { "bundle_id": "BND-2026-017", "segment_id": "SEG-RECOVERY-Q3" },
+    "record": {
+      "bundle": {
+        "bundle_id": "BND-2026-017",
+        "items": [
+          { "product_id": "PRD-ROLLER-033", "qty": 1 },
+          { "product_id": "PRD-BAND-027", "qty": 1 },
+          { "product_id": "PRD-TOWEL-012", "qty": 1 }
+        ],
+        "bundle_price": 129,
+        "margin_pct": 39,
+        "target_segment": "SEG-RECOVERY-Q3"
+      },
+      "requires_publish_approval": true
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-025",
+    "content": "Bundle BND-2026-018 is proposed for segment SEG-HOMEGYM-Q3 and combines accessories for a dedicated workout space. The offer requires publish approval.",
+    "entities": { "bundle_id": "BND-2026-018", "segment_id": "SEG-HOMEGYM-Q3" },
+    "record": {
+      "bundle": {
+        "bundle_id": "BND-2026-018",
+        "items": [
+          { "product_id": "PRD-MAT-014", "qty": 1 },
+          { "product_id": "PRD-DUMBBELL-018", "qty": 1 },
+          { "product_id": "PRD-BAND-027", "qty": 1 }
+        ],
+        "bundle_price": 219,
+        "margin_pct": 26,
+        "target_segment": "SEG-HOMEGYM-Q3"
+      },
+      "requires_publish_approval": true
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-026",
+    "content": "Bundle BND-2026-019 targets segment SEG-CADENCE-Q3 with lightweight cycling essentials. The bundle remains gated by publish approval.",
+    "entities": { "bundle_id": "BND-2026-019", "segment_id": "SEG-CADENCE-Q3" },
+    "record": {
+      "bundle": {
+        "bundle_id": "BND-2026-019",
+        "items": [
+          { "product_id": "PRD-SHORT-056", "qty": 1 },
+          { "product_id": "PRD-BOTTLE-009", "qty": 1 },
+          { "product_id": "PRD-TOWEL-012", "qty": 1 }
+        ],
+        "bundle_price": 109,
+        "margin_pct": 42,
+        "target_segment": "SEG-CADENCE-Q3"
+      },
+      "requires_publish_approval": true
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-027",
+    "content": "Bundle BND-2026-020 is designed for segment SEG-ENDURANCE-Q3 and combines long-ride accessories with recovery support. The bundle requires publish approval before customer release.",
+    "entities": { "bundle_id": "BND-2026-020", "segment_id": "SEG-ENDURANCE-Q3" },
+    "record": {
+      "bundle": {
+        "bundle_id": "BND-2026-020",
+        "items": [
+          { "product_id": "PRD-BOTTLE-009", "qty": 2 },
+          { "product_id": "PRD-TOWEL-012", "qty": 1 },
+          { "product_id": "PRD-ROLLER-033", "qty": 1 }
+        ],
+        "bundle_price": 119,
+        "margin_pct": 37,
+        "target_segment": "SEG-ENDURANCE-Q3"
+      },
+      "requires_publish_approval": true
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-028",
+    "content": "Bundle BND-2026-021 targets segment SEG-ACCESSORY-Q3 with a broad set of cycling setup accessories. The bundle requires publish approval before publication.",
+    "entities": { "bundle_id": "BND-2026-021", "segment_id": "SEG-ACCESSORY-Q3" },
+    "record": {
+      "bundle": {
+        "bundle_id": "BND-2026-021",
+        "items": [
+          { "product_id": "PRD-BAR-063", "qty": 1 },
+          { "product_id": "PRD-BOTTLE-009", "qty": 1 },
+          { "product_id": "PRD-TOWEL-012", "qty": 1 }
+        ],
+        "bundle_price": 139,
+        "margin_pct": 23,
+        "target_segment": "SEG-ACCESSORY-Q3"
+      },
+      "requires_publish_approval": true
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-029",
+    "content": "Bundle BND-2026-022 is intended for segment SEG-PREMIUM-Q3 and combines premium cycling setup items. The bundle requires publish approval before activation.",
+    "entities": { "bundle_id": "BND-2026-022", "segment_id": "SEG-PREMIUM-Q3" },
+    "record": {
+      "bundle": {
+        "bundle_id": "BND-2026-022",
+        "items": [
+          { "product_id": "PRD-SHOE-041", "qty": 1 },
+          { "product_id": "PRD-CLEAT-021", "qty": 1 },
+          { "product_id": "PRD-BAR-063", "qty": 1 }
+        ],
+        "bundle_price": 329,
+        "margin_pct": 19,
+        "target_segment": "SEG-PREMIUM-Q3"
+      },
+      "requires_publish_approval": true
+    },
+    "source": "data/product_recommendation/corpus.json"
+  },
+  {
+    "doc_id": "PR-CORP-030",
+    "content": "Bundle BND-2026-023 targets segment SEG-STARTER-Q3 with simple entry-level workout products. The proposed offer always requires publish approval before release.",
+    "entities": { "bundle_id": "BND-2026-023", "segment_id": "SEG-STARTER-Q3" },
+    "record": {
+      "bundle": {
+        "bundle_id": "BND-2026-023",
+        "items": [
+          { "product_id": "PRD-MAT-014", "qty": 1 },
+          { "product_id": "PRD-BOTTLE-009", "qty": 1 },
+          { "product_id": "PRD-TOWEL-012", "qty": 1 }
+        ],
+        "bundle_price": 119,
+        "margin_pct": 44,
+        "target_segment": "SEG-STARTER-Q3"
+      },
+      "requires_publish_approval": true
+    },
+    "source": "data/product_recommendation/corpus.json"
+  }
+]

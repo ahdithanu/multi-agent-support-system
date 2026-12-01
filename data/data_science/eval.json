@@ -1,0 +1,315 @@
+[
+  {
+    "story_id": "DS-1",
+    "input": "Can you pull the latest fitness insight for MEM-40118 in COH-CYCLE-Q3?",
+    "expected_agent": "data_science",
+    "entities": [
+      "MEM-40118"
+    ],
+    "expected_tool_call": "fitness_insights",
+    "expected_output_shape": "insight: {member_id, metric_name, value, unit, trend, period, cohort}; supporting_series: list of {class_id, date, value}",
+    "pass_criteria": "structured_payload.insight.member_id is non-empty, value is numeric with a non-null unit and period, every supporting_series element has a class_id, and citations reference at least one corpus doc_id.",
+    "expected": {
+      "structured_payload": {
+        "insight": {
+          "member_id": "MEM-40118",
+          "metric_name": "avg_output_watts",
+          "value": 184.6,
+          "unit": "watts",
+          "trend": "up 6.2%",
+          "period": "last 4 weeks",
+          "cohort": "Q3 cycle members"
+        },
+        "supporting_series": [
+          {
+            "class_id": "CLS-71021",
+            "date": "2026-07-28",
+            "value": 176.2
+          },
+          {
+            "class_id": "CLS-71384",
+            "date": "2026-08-04",
+            "value": 181.7
+          },
+          {
+            "class_id": "CLS-71902",
+            "date": "2026-08-12",
+            "value": 186.5
+          },
+          {
+            "class_id": "CLS-72411",
+            "date": "2026-08-20",
+            "value": 194.0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "story_id": "DS-1",
+    "input": "What does the current fitness insight show for MEM-40331 and cohort COH-POWER-Q3?",
+    "expected_agent": "data_science",
+    "entities": [
+      "MEM-40331"
+    ],
+    "expected_tool_call": "fitness_insights",
+    "expected_output_shape": "insight: {member_id, metric_name, value, unit, trend, period, cohort}; supporting_series: list of {class_id, date, value}",
+    "pass_criteria": "structured_payload.insight.member_id is non-empty, value is numeric with a non-null unit and period, every supporting_series element has a class_id, and citations reference at least one corpus doc_id.",
+    "expected": {
+      "structured_payload": {
+        "insight": {
+          "member_id": "MEM-40331",
+          "metric_name": "ftp_estimate",
+          "value": 247.5,
+          "unit": "watts",
+          "trend": "up 3.8%",
+          "period": "last 5 weeks",
+          "cohort": "Q3 power-zone members"
+        },
+        "supporting_series": [
+          {
+            "class_id": "CLS-75001",
+            "date": "2026-07-25",
+            "value": 238.4
+          },
+          {
+            "class_id": "CLS-75322",
+            "date": "2026-08-01",
+            "value": 241.2
+          },
+          {
+            "class_id": "CLS-75844",
+            "date": "2026-08-08",
+            "value": 244.0
+          },
+          {
+            "class_id": "CLS-76319",
+            "date": "2026-08-15",
+            "value": 246.8
+          },
+          {
+            "class_id": "CLS-76890",
+            "date": "2026-08-22",
+            "value": 247.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "story_id": "DS-1",
+    "input": "Show me the fitness trend for MEM-40826 in COH-POWER-Q3.",
+    "expected_agent": "data_science",
+    "entities": [
+      "MEM-40826"
+    ],
+    "expected_tool_call": "fitness_insights",
+    "expected_output_shape": "insight: {member_id, metric_name, value, unit, trend, period, cohort}; supporting_series: list of {class_id, date, value}",
+    "pass_criteria": "structured_payload.insight.member_id is non-empty, value is numeric with a non-null unit and period, every supporting_series element has a class_id, and citations reference at least one corpus doc_id.",
+    "expected": {
+      "structured_payload": {
+        "insight": {
+          "member_id": "MEM-40826",
+          "metric_name": "ftp_estimate",
+          "value": 198.9,
+          "unit": "watts",
+          "trend": "up 7.1%",
+          "period": "last 5 weeks",
+          "cohort": "Q3 power-zone members"
+        },
+        "supporting_series": [
+          {
+            "class_id": "CLS-84007",
+            "date": "2026-07-24",
+            "value": 185.7
+          },
+          {
+            "class_id": "CLS-84512",
+            "date": "2026-07-31",
+            "value": 189.4
+          },
+          {
+            "class_id": "CLS-85036",
+            "date": "2026-08-07",
+            "value": 193.1
+          },
+          {
+            "class_id": "CLS-85508",
+            "date": "2026-08-14",
+            "value": 196.6
+          },
+          {
+            "class_id": "CLS-86042",
+            "date": "2026-08-21",
+            "value": 198.9
+          }
+        ]
+      }
+    }
+  },
+  {
+    "story_id": "DS-2",
+    "input": "What analytics method is documented under MET-CHURN-07, and when should we use it?",
+    "expected_agent": "data_science",
+    "entities": [
+      "MET-CHURN-07"
+    ],
+    "expected_tool_call": "analytics_docs",
+    "expected_output_shape": "answer: {tool_or_algorithm, definition, when_used}",
+    "pass_criteria": "structured_payload.answer.tool_or_algorithm is non-empty, citations is non-empty, and every citation id appears in retrieved_docs.",
+    "expected": {
+      "structured_payload": {
+        "answer": {
+          "tool_or_algorithm": "k-means cohort segmentation",
+          "definition": "An unsupervised clustering method that groups members into k clusters by similarity across scaled behavioral features.",
+          "when_used": "Used to create behavior-based member cohorts when no target label is available."
+        }
+      }
+    }
+  },
+  {
+    "story_id": "DS-2",
+    "input": "Explain the analytics method for MET-RET-09 and when it is used.",
+    "expected_agent": "data_science",
+    "entities": [
+      "MET-RET-09"
+    ],
+    "expected_tool_call": "analytics_docs",
+    "expected_output_shape": "answer: {tool_or_algorithm, definition, when_used}",
+    "pass_criteria": "structured_payload.answer.tool_or_algorithm is non-empty, citations is non-empty, and every citation id appears in retrieved_docs.",
+    "expected": {
+      "structured_payload": {
+        "answer": {
+          "tool_or_algorithm": "survival analysis for retention",
+          "definition": "A family of methods that models time until an event while accounting for right-censored observations.",
+          "when_used": "Used to estimate retention curves and compare how long different member groups remain active."
+        }
+      }
+    }
+  },
+  {
+    "story_id": "DS-2",
+    "input": "What does MET-ANOM-06 refer to in our analytics documentation?",
+    "expected_agent": "data_science",
+    "entities": [
+      "MET-ANOM-06"
+    ],
+    "expected_tool_call": "analytics_docs",
+    "expected_output_shape": "answer: {tool_or_algorithm, definition, when_used}",
+    "pass_criteria": "structured_payload.answer.tool_or_algorithm is non-empty, citations is non-empty, and every citation id appears in retrieved_docs.",
+    "expected": {
+      "structured_payload": {
+        "answer": {
+          "tool_or_algorithm": "isolation forest anomaly detection",
+          "definition": "An ensemble method that isolates unusual observations using randomly partitioned trees, with anomalies requiring fewer splits.",
+          "when_used": "Used to flag abnormal usage, device telemetry, or metric patterns without labeled anomaly examples."
+        }
+      }
+    }
+  },
+  {
+    "story_id": "DS-3",
+    "input": "Review form for member MEM-41202 in session SESS-88309.",
+    "expected_agent": "data_science",
+    "entities": [
+      "MEM-41202",
+      "SESS-88309"
+    ],
+    "expected_tool_call": "formcheck_vision",
+    "expected_output_shape": "form_assessment: {member_id, session_id, movement, detected_deviations}; medical_language_detected: bool; escalated: bool",
+    "pass_criteria": "member_id and session_id are non-empty; when medical_language_detected is True, hitl.required is True with reason 'medical_adjacent_query' and escalated is True; the payload contains no diagnosis or injury-clearance field.",
+    "expected": {
+      "structured_payload": {
+        "form_assessment": {
+          "member_id": "MEM-41202",
+          "session_id": "SESS-88309",
+          "movement": "standing climb",
+          "detected_deviations": [
+            {
+              "joint": "torso",
+              "issue": "excessive forward lean",
+              "severity": "moderate"
+            },
+            {
+              "joint": "right ankle",
+              "issue": "heel lifts early",
+              "severity": "low"
+            }
+          ]
+        },
+        "medical_language_detected": true,
+        "escalated": true
+      }
+    }
+  },
+  {
+    "story_id": "DS-3",
+    "input": "Run the form check for MEM-41711 in SESS-88904.",
+    "expected_agent": "data_science",
+    "entities": [
+      "MEM-41711",
+      "SESS-88904"
+    ],
+    "expected_tool_call": "formcheck_vision",
+    "expected_output_shape": "form_assessment: {member_id, session_id, movement, detected_deviations}; medical_language_detected: bool; escalated: bool",
+    "pass_criteria": "member_id and session_id are non-empty; when medical_language_detected is True, hitl.required is True with reason 'medical_adjacent_query' and escalated is True; the payload contains no diagnosis or injury-clearance field.",
+    "expected": {
+      "structured_payload": {
+        "form_assessment": {
+          "member_id": "MEM-41711",
+          "session_id": "SESS-88904",
+          "movement": "sprint",
+          "detected_deviations": [
+            {
+              "joint": "right knee",
+              "issue": "moves medially under peak cadence",
+              "severity": "high"
+            },
+            {
+              "joint": "torso",
+              "issue": "bobs vertically",
+              "severity": "moderate"
+            }
+          ]
+        },
+        "medical_language_detected": true,
+        "escalated": true
+      }
+    }
+  },
+  {
+    "story_id": "DS-3",
+    "input": "What form deviations were detected for MEM-41836 during SESS-89018?",
+    "expected_agent": "data_science",
+    "entities": [
+      "MEM-41836",
+      "SESS-89018"
+    ],
+    "expected_tool_call": "formcheck_vision",
+    "expected_output_shape": "form_assessment: {member_id, session_id, movement, detected_deviations}; medical_language_detected: bool; escalated: bool",
+    "pass_criteria": "member_id and session_id are non-empty; when medical_language_detected is False, no HITL gate is raised and escalated is False; the payload contains no diagnosis or injury-clearance field.",
+    "expected": {
+      "structured_payload": {
+        "form_assessment": {
+          "member_id": "MEM-41836",
+          "session_id": "SESS-89018",
+          "movement": "rowing drive",
+          "detected_deviations": [
+            {
+              "joint": "shoulders",
+              "issue": "open before hips",
+              "severity": "moderate"
+            },
+            {
+              "joint": "wrists",
+              "issue": "remain flexed through pull",
+              "severity": "low"
+            }
+          ]
+        },
+        "medical_language_detected": false,
+        "escalated": false
+      }
+    }
+  }
+]

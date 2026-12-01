@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: multi-agent-support-system
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      # Left unset on purpose. With no key present the service starts in mock mode
+      # and serves deterministic routing rather than failing. Set this in the Render
+      # dashboard to switch Layer 2 to the live model.
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-4o-mini
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # Guardrails for a public endpoint. The budget is the one that protects the
+      # bill: once spent, routing degrades to deterministic rather than billing.
+      - key: RATE_LIMIT_PER_MIN
+        value: "20"
+      - key: LLM_CALL_BUDGET
+        value: "200"

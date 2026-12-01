@@ -1,0 +1,862 @@
+[
+  {
+    "doc_id": "DS-CORP-001",
+    "content": "Member MEM-40118 is tracked in cohort COH-CYCLE-Q3 for avg_output_watts. The latest value is 184.6 watts with a trend of up 6.2% over the last 4 weeks.",
+    "entities": {
+      "member_id": "MEM-40118"
+    },
+    "record": {
+      "insight": {
+        "member_id": "MEM-40118",
+        "metric_name": "avg_output_watts",
+        "value": 184.6,
+        "unit": "watts",
+        "trend": "up 6.2%",
+        "period": "last 4 weeks",
+        "cohort": "Q3 cycle members"
+      },
+      "supporting_series": [
+        {
+          "class_id": "CLS-71021",
+          "date": "2026-07-28",
+          "value": 176.2
+        },
+        {
+          "class_id": "CLS-71384",
+          "date": "2026-08-04",
+          "value": 181.7
+        },
+        {
+          "class_id": "CLS-71902",
+          "date": "2026-08-12",
+          "value": 186.5
+        },
+        {
+          "class_id": "CLS-72411",
+          "date": "2026-08-20",
+          "value": 194.0
+        }
+      ]
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-002",
+    "content": "Member MEM-40207 is tracked in cohort COH-ENDUR-Q3 for weekly_active_minutes. The latest value is 228 minutes with a trend of up 14.0% over the last 4 weeks.",
+    "entities": {
+      "member_id": "MEM-40207"
+    },
+    "record": {
+      "insight": {
+        "member_id": "MEM-40207",
+        "metric_name": "weekly_active_minutes",
+        "value": 228,
+        "unit": "minutes",
+        "trend": "up 14.0%",
+        "period": "last 4 weeks",
+        "cohort": "Q3 endurance members"
+      },
+      "supporting_series": [
+        {
+          "class_id": "CLS-73014",
+          "date": "2026-07-30",
+          "value": 198
+        },
+        {
+          "class_id": "CLS-73421",
+          "date": "2026-08-06",
+          "value": 214
+        },
+        {
+          "class_id": "CLS-73995",
+          "date": "2026-08-13",
+          "value": 231
+        },
+        {
+          "class_id": "CLS-74481",
+          "date": "2026-08-21",
+          "value": 269
+        }
+      ]
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-003",
+    "content": "Member MEM-40331 is tracked in cohort COH-POWER-Q3 for ftp_estimate. The latest value is 247.5 watts with a trend of up 3.8% over the last 5 weeks.",
+    "entities": {
+      "member_id": "MEM-40331"
+    },
+    "record": {
+      "insight": {
+        "member_id": "MEM-40331",
+        "metric_name": "ftp_estimate",
+        "value": 247.5,
+        "unit": "watts",
+        "trend": "up 3.8%",
+        "period": "last 5 weeks",
+        "cohort": "Q3 power-zone members"
+      },
+      "supporting_series": [
+        {
+          "class_id": "CLS-75001",
+          "date": "2026-07-25",
+          "value": 238.4
+        },
+        {
+          "class_id": "CLS-75322",
+          "date": "2026-08-01",
+          "value": 241.2
+        },
+        {
+          "class_id": "CLS-75844",
+          "date": "2026-08-08",
+          "value": 244.0
+        },
+        {
+          "class_id": "CLS-76319",
+          "date": "2026-08-15",
+          "value": 246.8
+        },
+        {
+          "class_id": "CLS-76890",
+          "date": "2026-08-22",
+          "value": 247.5
+        }
+      ]
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-004",
+    "content": "Member MEM-40456 is tracked in cohort COH-CAD-Q3 for cadence_rpm. The latest value is 91.3 rpm with a trend of down 2.1% over the last 3 weeks.",
+    "entities": {
+      "member_id": "MEM-40456"
+    },
+    "record": {
+      "insight": {
+        "member_id": "MEM-40456",
+        "metric_name": "cadence_rpm",
+        "value": 91.3,
+        "unit": "rpm",
+        "trend": "down 2.1%",
+        "period": "last 3 weeks",
+        "cohort": "Q3 cadence-focus members"
+      },
+      "supporting_series": [
+        {
+          "class_id": "CLS-77011",
+          "date": "2026-08-05",
+          "value": 93.8
+        },
+        {
+          "class_id": "CLS-77509",
+          "date": "2026-08-12",
+          "value": 91.6
+        },
+        {
+          "class_id": "CLS-78044",
+          "date": "2026-08-19",
+          "value": 88.5
+        }
+      ]
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-005",
+    "content": "Member MEM-40592 is tracked in cohort COH-RECOV-Q3 for resting_hr_delta. The latest value is -3.4 bpm with a trend of improved by 3.4 bpm over the last 4 weeks.",
+    "entities": {
+      "member_id": "MEM-40592"
+    },
+    "record": {
+      "insight": {
+        "member_id": "MEM-40592",
+        "metric_name": "resting_hr_delta",
+        "value": -3.4,
+        "unit": "bpm",
+        "trend": "improved by 3.4 bpm",
+        "period": "last 4 weeks",
+        "cohort": "Q3 recovery-tracking members"
+      },
+      "supporting_series": [
+        {
+          "class_id": "CLS-78120",
+          "date": "2026-07-29",
+          "value": -0.8
+        },
+        {
+          "class_id": "CLS-78661",
+          "date": "2026-08-05",
+          "value": -2.1
+        },
+        {
+          "class_id": "CLS-79204",
+          "date": "2026-08-12",
+          "value": -3.0
+        },
+        {
+          "class_id": "CLS-79777",
+          "date": "2026-08-20",
+          "value": -3.4
+        }
+      ]
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-006",
+    "content": "Member MEM-40614 is tracked in cohort COH-CYCLE-Q3 for avg_output_watts. The latest value is 212.1 watts with a trend of flat within 0.5% over the last 4 weeks.",
+    "entities": {
+      "member_id": "MEM-40614"
+    },
+    "record": {
+      "insight": {
+        "member_id": "MEM-40614",
+        "metric_name": "avg_output_watts",
+        "value": 212.1,
+        "unit": "watts",
+        "trend": "flat within 0.5%",
+        "period": "last 4 weeks",
+        "cohort": "Q3 cycle members"
+      },
+      "supporting_series": [
+        {
+          "class_id": "CLS-80101",
+          "date": "2026-07-31",
+          "value": 211.4
+        },
+        {
+          "class_id": "CLS-80672",
+          "date": "2026-08-07",
+          "value": 212.0
+        },
+        {
+          "class_id": "CLS-81220",
+          "date": "2026-08-14",
+          "value": 211.8
+        },
+        {
+          "class_id": "CLS-81763",
+          "date": "2026-08-22",
+          "value": 213.2
+        }
+      ]
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-007",
+    "content": "Member MEM-40783 is tracked in cohort COH-ENDUR-Q3 for weekly_active_minutes. The latest value is 164 minutes with a trend of down 11.4% over the last 4 weeks.",
+    "entities": {
+      "member_id": "MEM-40783"
+    },
+    "record": {
+      "insight": {
+        "member_id": "MEM-40783",
+        "metric_name": "weekly_active_minutes",
+        "value": 164,
+        "unit": "minutes",
+        "trend": "down 11.4%",
+        "period": "last 4 weeks",
+        "cohort": "Q3 endurance members"
+      },
+      "supporting_series": [
+        {
+          "class_id": "CLS-82015",
+          "date": "2026-07-27",
+          "value": 185
+        },
+        {
+          "class_id": "CLS-82549",
+          "date": "2026-08-03",
+          "value": 177
+        },
+        {
+          "class_id": "CLS-83111",
+          "date": "2026-08-10",
+          "value": 168
+        },
+        {
+          "class_id": "CLS-83640",
+          "date": "2026-08-17",
+          "value": 164
+        }
+      ]
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-008",
+    "content": "Member MEM-40826 is tracked in cohort COH-POWER-Q3 for ftp_estimate. The latest value is 198.9 watts with a trend of up 7.1% over the last 5 weeks.",
+    "entities": {
+      "member_id": "MEM-40826"
+    },
+    "record": {
+      "insight": {
+        "member_id": "MEM-40826",
+        "metric_name": "ftp_estimate",
+        "value": 198.9,
+        "unit": "watts",
+        "trend": "up 7.1%",
+        "period": "last 5 weeks",
+        "cohort": "Q3 power-zone members"
+      },
+      "supporting_series": [
+        {
+          "class_id": "CLS-84007",
+          "date": "2026-07-24",
+          "value": 185.7
+        },
+        {
+          "class_id": "CLS-84512",
+          "date": "2026-07-31",
+          "value": 189.4
+        },
+        {
+          "class_id": "CLS-85036",
+          "date": "2026-08-07",
+          "value": 193.1
+        },
+        {
+          "class_id": "CLS-85508",
+          "date": "2026-08-14",
+          "value": 196.6
+        },
+        {
+          "class_id": "CLS-86042",
+          "date": "2026-08-21",
+          "value": 198.9
+        }
+      ]
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-009",
+    "content": "Member MEM-40944 is tracked in cohort COH-CAD-Q3 for cadence_rpm. The latest value is 84.7 rpm with a trend of up 4.6% over the last 3 weeks.",
+    "entities": {
+      "member_id": "MEM-40944"
+    },
+    "record": {
+      "insight": {
+        "member_id": "MEM-40944",
+        "metric_name": "cadence_rpm",
+        "value": 84.7,
+        "unit": "rpm",
+        "trend": "up 4.6%",
+        "period": "last 3 weeks",
+        "cohort": "Q3 cadence-focus members"
+      },
+      "supporting_series": [
+        {
+          "class_id": "CLS-86109",
+          "date": "2026-08-04",
+          "value": 81.0
+        },
+        {
+          "class_id": "CLS-86628",
+          "date": "2026-08-11",
+          "value": 83.2
+        },
+        {
+          "class_id": "CLS-87155",
+          "date": "2026-08-18",
+          "value": 84.7
+        }
+      ]
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-010",
+    "content": "Member MEM-41005 is tracked in cohort COH-RECOV-Q3 for resting_hr_delta. The latest value is 2.6 bpm with a trend of worsened by 2.6 bpm over the last 4 weeks.",
+    "entities": {
+      "member_id": "MEM-41005"
+    },
+    "record": {
+      "insight": {
+        "member_id": "MEM-41005",
+        "metric_name": "resting_hr_delta",
+        "value": 2.6,
+        "unit": "bpm",
+        "trend": "worsened by 2.6 bpm",
+        "period": "last 4 weeks",
+        "cohort": "Q3 recovery-tracking members"
+      },
+      "supporting_series": [
+        {
+          "class_id": "CLS-87501",
+          "date": "2026-07-30",
+          "value": 0.4
+        },
+        {
+          "class_id": "CLS-88013",
+          "date": "2026-08-06",
+          "value": 1.1
+        },
+        {
+          "class_id": "CLS-88572",
+          "date": "2026-08-13",
+          "value": 1.9
+        },
+        {
+          "class_id": "CLS-89022",
+          "date": "2026-08-20",
+          "value": 2.6
+        }
+      ]
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-011",
+    "content": "Metric reference MET-CHURN-07 documents k-means cohort segmentation. It is an unsupervised clustering method that groups members into k clusters by similarity across scaled behavioral features. It is used to create behavior-based member cohorts when no target label is available.",
+    "entities": {
+      "metric_id": "MET-CHURN-07"
+    },
+    "record": {
+      "answer": {
+        "tool_or_algorithm": "k-means cohort segmentation",
+        "definition": "An unsupervised clustering method that groups members into k clusters by similarity across scaled behavioral features.",
+        "when_used": "Used to create behavior-based member cohorts when no target label is available."
+      }
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-012",
+    "content": "Metric reference MET-CHURN-08 documents a gradient boosted churn model. It is an ensemble of decision trees trained sequentially so each new tree corrects residual errors from prior trees. It is used to estimate churn risk from nonlinear combinations of engagement, tenure, and usage signals.",
+    "entities": {
+      "metric_id": "MET-CHURN-08"
+    },
+    "record": {
+      "answer": {
+        "tool_or_algorithm": "gradient boosted churn model",
+        "definition": "An ensemble of decision trees trained sequentially so each new tree corrects residual errors from prior trees.",
+        "when_used": "Used to estimate churn risk from nonlinear combinations of engagement, tenure, and usage signals."
+      }
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-013",
+    "content": "Metric reference MET-DEMAND-03 documents an ARIMA demand forecast. It combines autoregression, differencing, and moving-average terms to model temporal structure. It is used to forecast future demand when historical observations show trend and autocorrelation.",
+    "entities": {
+      "metric_id": "MET-DEMAND-03"
+    },
+    "record": {
+      "answer": {
+        "tool_or_algorithm": "ARIMA demand forecast",
+        "definition": "A time-series model combining autoregression, differencing, and moving-average terms to model temporal structure.",
+        "when_used": "Used to forecast future demand when historical observations show trend and autocorrelation."
+      }
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-014",
+    "content": "Metric reference MET-REC-11 documents a cosine-similarity class recommender. It compares vectors by the angle between them rather than absolute magnitude. It is used to recommend classes similar to a member profile or previously liked class embedding.",
+    "entities": {
+      "metric_id": "MET-REC-11"
+    },
+    "record": {
+      "answer": {
+        "tool_or_algorithm": "cosine-similarity class recommender",
+        "definition": "A similarity method that compares vectors by the angle between them rather than absolute magnitude.",
+        "when_used": "Used to recommend classes similar to a member profile or previously liked class embedding."
+      }
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-015",
+    "content": "Metric reference MET-PROP-04 documents a logistic regression propensity model. It maps a weighted feature sum to a probability through the logistic function. It is used when an interpretable probability of conversion or action is needed from labeled examples.",
+    "entities": {
+      "metric_id": "MET-PROP-04"
+    },
+    "record": {
+      "answer": {
+        "tool_or_algorithm": "logistic regression propensity model",
+        "definition": "A supervised linear classification model that maps a weighted feature sum to a probability through the logistic function.",
+        "when_used": "Used when an interpretable probability of conversion or action is needed from labeled examples."
+      }
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-016",
+    "content": "Metric reference MET-RET-09 documents survival analysis for retention. It models time until an event while accounting for right-censored observations. It is used to estimate retention curves and compare how long different member groups remain active.",
+    "entities": {
+      "metric_id": "MET-RET-09"
+    },
+    "record": {
+      "answer": {
+        "tool_or_algorithm": "survival analysis for retention",
+        "definition": "A family of methods that models time until an event while accounting for right-censored observations.",
+        "when_used": "Used to estimate retention curves and compare how long different member groups remain active."
+      }
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-017",
+    "content": "Metric reference MET-AB-02 documents a two-sample t-test for A/B readouts. It evaluates whether the means of two independent groups differ more than expected from sampling variation. It is used for A/B readouts when comparing average outcomes between two sufficiently well-behaved independent groups.",
+    "entities": {
+      "metric_id": "MET-AB-02"
+    },
+    "record": {
+      "answer": {
+        "tool_or_algorithm": "two-sample t-test for A/B readouts",
+        "definition": "A statistical test that evaluates whether the means of two independent groups differ more than expected from sampling variation.",
+        "when_used": "Used for A/B readouts when comparing average outcomes between two sufficiently well-behaved independent groups."
+      }
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-018",
+    "content": "Metric reference MET-ANOM-06 documents isolation forest anomaly detection. It isolates unusual observations using randomly partitioned trees, with anomalies requiring fewer splits. It is used to flag abnormal usage, device telemetry, or metric patterns without labeled anomaly examples.",
+    "entities": {
+      "metric_id": "MET-ANOM-06"
+    },
+    "record": {
+      "answer": {
+        "tool_or_algorithm": "isolation forest anomaly detection",
+        "definition": "An ensemble method that isolates unusual observations using randomly partitioned trees, with anomalies requiring fewer splits.",
+        "when_used": "Used to flag abnormal usage, device telemetry, or metric patterns without labeled anomaly examples."
+      }
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-019",
+    "content": "Metric reference MET-RFM-05 documents RFM scoring. It scores recency, frequency, and monetary value to rank customer engagement or value. It is used to prioritize member segments for lifecycle outreach when transaction or purchase history is available.",
+    "entities": {
+      "metric_id": "MET-RFM-05"
+    },
+    "record": {
+      "answer": {
+        "tool_or_algorithm": "RFM scoring",
+        "definition": "A heuristic segmentation framework that scores recency, frequency, and monetary value to rank customer engagement or value.",
+        "when_used": "Used to prioritize member segments for lifecycle outreach when transaction or purchase history is available."
+      }
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-020",
+    "content": "Metric reference MET-CF-12 documents collaborative filtering. It learns preferences from patterns of user-item interactions rather than item content alone. It is used to recommend classes or content based on behavior of members with similar interaction histories.",
+    "entities": {
+      "metric_id": "MET-CF-12"
+    },
+    "record": {
+      "answer": {
+        "tool_or_algorithm": "collaborative filtering",
+        "definition": "A recommendation approach that learns preferences from patterns of user-item interactions rather than item content alone.",
+        "when_used": "Used to recommend classes or content based on behavior of members with similar interaction histories."
+      }
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-021",
+    "content": "During seated climb session SESS-88214, member MEM-41121 shows a left knee tracking inward near the top of the stroke. A slight right hip shift also appears under load.",
+    "entities": {
+      "member_id": "MEM-41121",
+      "session_id": "SESS-88214"
+    },
+    "record": {
+      "form_assessment": {
+        "member_id": "MEM-41121",
+        "session_id": "SESS-88214",
+        "movement": "seated climb",
+        "detected_deviations": [
+          {
+            "joint": "left knee",
+            "issue": "tracks inward near top of stroke",
+            "severity": "moderate"
+          },
+          {
+            "joint": "hips",
+            "issue": "shifts slightly right under load",
+            "severity": "low"
+          }
+        ]
+      },
+      "medical_language_detected": false,
+      "escalated": false
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-022",
+    "content": "During standing climb session SESS-88309, member MEM-41202 shows excessive forward lean and an early right heel lift. The member reports sharp knee pain during the effort, so the case is escalated.",
+    "entities": {
+      "member_id": "MEM-41202",
+      "session_id": "SESS-88309"
+    },
+    "record": {
+      "form_assessment": {
+        "member_id": "MEM-41202",
+        "session_id": "SESS-88309",
+        "movement": "standing climb",
+        "detected_deviations": [
+          {
+            "joint": "torso",
+            "issue": "excessive forward lean",
+            "severity": "moderate"
+          },
+          {
+            "joint": "right ankle",
+            "issue": "heel lifts early",
+            "severity": "low"
+          }
+        ]
+      },
+      "medical_language_detected": true,
+      "escalated": true
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-023",
+    "content": "In sprint session SESS-88477, member MEM-41288 shows side-to-side pelvic rocking. The left knee also extends before bottom dead center.",
+    "entities": {
+      "member_id": "MEM-41288",
+      "session_id": "SESS-88477"
+    },
+    "record": {
+      "form_assessment": {
+        "member_id": "MEM-41288",
+        "session_id": "SESS-88477",
+        "movement": "sprint",
+        "detected_deviations": [
+          {
+            "joint": "pelvis",
+            "issue": "rocks side to side",
+            "severity": "moderate"
+          },
+          {
+            "joint": "left knee",
+            "issue": "extends before bottom dead center",
+            "severity": "low"
+          }
+        ]
+      },
+      "medical_language_detected": false,
+      "escalated": false
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-024",
+    "content": "In rowing drive session SESS-88562, member MEM-41340 rounds the lumbar spine during the initial drive and bends the elbows before leg drive completes. The member has a recent cardiac event on file, so the case is escalated.",
+    "entities": {
+      "member_id": "MEM-41340",
+      "session_id": "SESS-88562"
+    },
+    "record": {
+      "form_assessment": {
+        "member_id": "MEM-41340",
+        "session_id": "SESS-88562",
+        "movement": "rowing drive",
+        "detected_deviations": [
+          {
+            "joint": "lumbar spine",
+            "issue": "rounds during initial drive",
+            "severity": "moderate"
+          },
+          {
+            "joint": "elbows",
+            "issue": "bend before leg drive completes",
+            "severity": "low"
+          }
+        ]
+      },
+      "medical_language_detected": true,
+      "escalated": true
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-025",
+    "content": "During tread incline walk session SESS-88631, member MEM-41419 shows right hip drop during left stance. Mild lateral torso lean also appears on the incline.",
+    "entities": {
+      "member_id": "MEM-41419",
+      "session_id": "SESS-88631"
+    },
+    "record": {
+      "form_assessment": {
+        "member_id": "MEM-41419",
+        "session_id": "SESS-88631",
+        "movement": "tread incline walk",
+        "detected_deviations": [
+          {
+            "joint": "right hip",
+            "issue": "drops during left stance",
+            "severity": "moderate"
+          },
+          {
+            "joint": "torso",
+            "issue": "leans laterally on incline",
+            "severity": "low"
+          }
+        ]
+      },
+      "medical_language_detected": false,
+      "escalated": false
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-026",
+    "content": "During seated climb session SESS-88745, member MEM-41503 shows the right knee tracking outward and elevated shoulders during harder intervals. The member notes a post-surgical shoulder, so the case is escalated.",
+    "entities": {
+      "member_id": "MEM-41503",
+      "session_id": "SESS-88745"
+    },
+    "record": {
+      "form_assessment": {
+        "member_id": "MEM-41503",
+        "session_id": "SESS-88745",
+        "movement": "seated climb",
+        "detected_deviations": [
+          {
+            "joint": "right knee",
+            "issue": "tracks outward under resistance",
+            "severity": "moderate"
+          },
+          {
+            "joint": "shoulders",
+            "issue": "elevate during harder intervals",
+            "severity": "low"
+          }
+        ]
+      },
+      "medical_language_detected": true,
+      "escalated": true
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-027",
+    "content": "In standing climb session SESS-88810, member MEM-41627 keeps the hips behind the pedals through the power phase. The left ankle also shows excessive plantar flexion.",
+    "entities": {
+      "member_id": "MEM-41627",
+      "session_id": "SESS-88810"
+    },
+    "record": {
+      "form_assessment": {
+        "member_id": "MEM-41627",
+        "session_id": "SESS-88810",
+        "movement": "standing climb",
+        "detected_deviations": [
+          {
+            "joint": "hips",
+            "issue": "remain behind pedals through power phase",
+            "severity": "low"
+          },
+          {
+            "joint": "left ankle",
+            "issue": "excessive plantar flexion",
+            "severity": "moderate"
+          }
+        ]
+      },
+      "medical_language_detected": false,
+      "escalated": false
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-028",
+    "content": "In sprint session SESS-88904, member MEM-41711 shows the right knee moving medially under peak cadence and vertical torso bobbing. The member reports an ankle injury from earlier this month, so the case is escalated.",
+    "entities": {
+      "member_id": "MEM-41711",
+      "session_id": "SESS-88904"
+    },
+    "record": {
+      "form_assessment": {
+        "member_id": "MEM-41711",
+        "session_id": "SESS-88904",
+        "movement": "sprint",
+        "detected_deviations": [
+          {
+            "joint": "right knee",
+            "issue": "moves medially under peak cadence",
+            "severity": "high"
+          },
+          {
+            "joint": "torso",
+            "issue": "bobs vertically",
+            "severity": "moderate"
+          }
+        ]
+      },
+      "medical_language_detected": true,
+      "escalated": true
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-029",
+    "content": "During rowing drive session SESS-89018, member MEM-41836 opens the shoulders before the hips. The wrists remain flexed through the pull.",
+    "entities": {
+      "member_id": "MEM-41836",
+      "session_id": "SESS-89018"
+    },
+    "record": {
+      "form_assessment": {
+        "member_id": "MEM-41836",
+        "session_id": "SESS-89018",
+        "movement": "rowing drive",
+        "detected_deviations": [
+          {
+            "joint": "shoulders",
+            "issue": "open before hips",
+            "severity": "moderate"
+          },
+          {
+            "joint": "wrists",
+            "issue": "remain flexed through pull",
+            "severity": "low"
+          }
+        ]
+      },
+      "medical_language_detected": false,
+      "escalated": false
+    },
+    "source": "data/data_science/corpus.json"
+  },
+  {
+    "doc_id": "DS-CORP-030",
+    "content": "During tread incline walk session SESS-89133, member MEM-41902 shows inward left knee collapse during stance. The member also overstrides on the steep incline.",
+    "entities": {
+      "member_id": "MEM-41902",
+      "session_id": "SESS-89133"
+    },
+    "record": {
+      "form_assessment": {
+        "member_id": "MEM-41902",
+        "session_id": "SESS-89133",
+        "movement": "tread incline walk",
+        "detected_deviations": [
+          {
+            "joint": "left knee",
+            "issue": "collapses inward during stance",
+            "severity": "moderate"
+          },
+          {
+            "joint": "stride",
+            "issue": "overstrides on steep incline",
+            "severity": "low"
+          }
+        ]
+      },
+      "medical_language_detected": false,
+      "escalated": false
+    },
+    "source": "data/data_science/corpus.json"
+  }
+]

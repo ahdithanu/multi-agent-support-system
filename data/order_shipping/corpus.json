@@ -1,0 +1,643 @@
+[
+  {
+    "doc_id": "OS-CORP-001",
+    "content": "Velora order ORD-58213 contains a Cycle+ and has shipped via UPS. The most recent carrier scan was recorded at the UPS facility in Secaucus, New Jersey, with delivery expected on August 25, 2026.",
+    "entities": {
+      "order_id": "ORD-58213",
+      "tracking_number": "1Z84A73W0391847265",
+      "item_id": "ITEM-CYCLEPLUS-58213"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-58213",
+        "status": "shipped",
+        "carrier": "UPS",
+        "tracking_number": "1Z84A73W0391847265",
+        "eta_date": "2026-08-25",
+        "last_scan": "2026-08-22T09:41:00-04:00 Secaucus, NJ"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-002",
+    "content": "Order ORD-64109 for Velora accessories has been delivered by FedEx. Carrier records show the package was left at the customer\u2019s front door in Austin, Texas on August 20, 2026.",
+    "entities": {
+      "order_id": "ORD-64109",
+      "tracking_number": "784392610587",
+      "item_id": "ITEM-SHOES-64109"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-64109",
+        "status": "delivered",
+        "carrier": "FedEx",
+        "tracking_number": "784392610587",
+        "eta_date": "2026-08-20",
+        "last_scan": "2026-08-20T15:18:00-05:00 Delivered at front door, Austin, TX"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-003",
+    "content": "A member reported visible frame damage to Cycle+ item ITEM-CYCLEPLUS-77142 from order ORD-77142 and uploaded photo PHOTO-77142-A. The proposed resolution is a warranty exchange with no cash refund, subject to human approval because it grants a warranty exception.",
+    "entities": {
+      "order_id": "ORD-77142",
+      "item_id": "ITEM-CYCLEPLUS-77142",
+      "photo_attachment_id": "PHOTO-77142-A"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-77142",
+        "item_id": "ITEM-CYCLEPLUS-77142",
+        "damage_type": "cracked frame near rear stabilizer mount",
+        "photo_attachment_id": "PHOTO-77142-A"
+      },
+      "proposed_resolution": {
+        "type": "warranty",
+        "refund_amount": 0.0
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-004",
+    "content": "Velora SKU SKU-BIKE-PLUS-BLK has 27 units on hand, 19 reserved units, and an estimated fulfillment SLA of four days. A fulfillment coordinator proposed reallocating three available units to clear older backorders, which requires approval before execution.",
+    "entities": {
+      "sku": "SKU-BIKE-PLUS-BLK"
+    },
+    "record": {
+      "inventory": {
+        "sku": "SKU-BIKE-PLUS-BLK",
+        "on_hand": 27,
+        "reserved": 19,
+        "sla_days": 4
+      },
+      "proposed_action": {
+        "type": "reallocate",
+        "quantity": 3
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-005",
+    "content": "Order ORD-59388 for a Velora Cycle is currently out for delivery with RXO in the greater Chicago area. The local delivery team checked the order into the final mile route at 7:32 AM with an expected delivery date of August 22, 2026.",
+    "entities": {
+      "order_id": "ORD-59388",
+      "tracking_number": "RXO-CHI-59388",
+      "item_id": "ITEM-BIKE-59388"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-59388",
+        "status": "out_for_delivery",
+        "carrier": "RXO",
+        "tracking_number": "RXO-CHI-59388",
+        "eta_date": "2026-08-22",
+        "last_scan": "2026-08-22T07:32:00-05:00 Loaded for final mile delivery, Chicago, IL"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-006",
+    "content": "Member photos for order ORD-80421 show a shattered touchscreen on item ITEM-BIKE-80421 after delivery. The proposed resolution is a return with a $375.00 refund, which exceeds the $50.00 auto approval threshold and must remain pending until a human approves it.",
+    "entities": {
+      "order_id": "ORD-80421",
+      "item_id": "ITEM-BIKE-80421",
+      "photo_attachment_id": "PHOTO-80421-DAMAGE"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-80421",
+        "item_id": "ITEM-BIKE-80421",
+        "damage_type": "shattered touchscreen",
+        "photo_attachment_id": "PHOTO-80421-DAMAGE"
+      },
+      "proposed_resolution": {
+        "type": "return",
+        "refund_amount": 375.0
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-007",
+    "content": "Velora SKU SKU-TREAD-BLK has 11 units on hand and nine reserved units, with a current fulfillment SLA of seven days. Operations proposed expediting one unit for an aged customer order, and the inventory commitment requires approval.",
+    "entities": {
+      "sku": "SKU-TREAD-BLK"
+    },
+    "record": {
+      "inventory": {
+        "sku": "SKU-TREAD-BLK",
+        "on_hand": 11,
+        "reserved": 9,
+        "sla_days": 7
+      },
+      "proposed_action": {
+        "type": "expedite",
+        "quantity": 1
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-008",
+    "content": "Order ORD-44726 for a Velora Vision has shipped through USPS Priority Mail. The package departed the Los Angeles distribution center on August 21, 2026 and is expected to arrive on August 24, 2026.",
+    "entities": {
+      "order_id": "ORD-44726",
+      "tracking_number": "9405511899563817426154",
+      "item_id": "ITEM-VISION-44726"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-44726",
+        "status": "shipped",
+        "carrier": "USPS",
+        "tracking_number": "9405511899563817426154",
+        "eta_date": "2026-08-24",
+        "last_scan": "2026-08-21T22:14:00-07:00 Departed USPS regional facility, Los Angeles, CA"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-009",
+    "content": "A member submitted photo PHOTO-91834-B showing severe cosmetic damage to the side panel of Velora Trail item ITEM-TRAIL-91834 from order ORD-91834. The proposed exchange carries no refund but requires approval as a warranty exception.",
+    "entities": {
+      "order_id": "ORD-91834",
+      "item_id": "ITEM-TRAIL-91834",
+      "photo_attachment_id": "PHOTO-91834-B"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-91834",
+        "item_id": "ITEM-TRAIL-91834",
+        "damage_type": "deep side panel dent and paint damage",
+        "photo_attachment_id": "PHOTO-91834-B"
+      },
+      "proposed_resolution": {
+        "type": "exchange",
+        "refund_amount": 0.0
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-010",
+    "content": "Velora SKU SKU-BIKE-STD-BLK currently has 43 units on hand, with 36 already reserved for confirmed orders and a three day fulfillment SLA. The fulfillment team proposed reallocating four units to higher priority backorders, requiring approval before any stock is reassigned.",
+    "entities": {
+      "sku": "SKU-BIKE-STD-BLK"
+    },
+    "record": {
+      "inventory": {
+        "sku": "SKU-BIKE-STD-BLK",
+        "on_hand": 43,
+        "reserved": 36,
+        "sla_days": 3
+      },
+      "proposed_action": {
+        "type": "reallocate",
+        "quantity": 4
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-011",
+    "content": "Order ORD-33271 is awaiting carrier pickup after completing warehouse processing. The Velora Cycle+ is assigned to RXO for final mile delivery, with an expected customer delivery date of August 27, 2026.",
+    "entities": {
+      "order_id": "ORD-33271",
+      "tracking_number": "RXO-SFO-33271",
+      "item_id": "ITEM-CYCLEPLUS-33271"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-33271",
+        "status": "processing",
+        "carrier": "RXO",
+        "tracking_number": "RXO-SFO-33271",
+        "eta_date": "2026-08-27",
+        "last_scan": "2026-08-22T11:06:00-07:00 Order staged for carrier pickup, Tracy, CA"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-012",
+    "content": "Photo PHOTO-72650-C documents a bent pedal crank on Velora Cycle item ITEM-BIKE-72650 from order ORD-72650. Support proposed a $125.00 return refund, so the claim requires human approval because the refund exceeds the automatic approval limit.",
+    "entities": {
+      "order_id": "ORD-72650",
+      "item_id": "ITEM-BIKE-72650",
+      "photo_attachment_id": "PHOTO-72650-C"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-72650",
+        "item_id": "ITEM-BIKE-72650",
+        "damage_type": "bent pedal crank",
+        "photo_attachment_id": "PHOTO-72650-C"
+      },
+      "proposed_resolution": {
+        "type": "return",
+        "refund_amount": 125.0
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-013",
+    "content": "Velora SKU SKU-ROW-BLK has eight units on hand, all eight currently reserved, and an estimated restock based fulfillment SLA of twelve days. The operations team proposed expediting two incoming units for backordered customers, which requires approval before inventory is committed.",
+    "entities": {
+      "sku": "SKU-ROW-BLK"
+    },
+    "record": {
+      "inventory": {
+        "sku": "SKU-ROW-BLK",
+        "on_hand": 8,
+        "reserved": 8,
+        "sla_days": 12
+      },
+      "proposed_action": {
+        "type": "expedite",
+        "quantity": 2
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-014",
+    "content": "Order ORD-66904 containing Velora cycling shoes and light weights is delayed in transit with UPS. The carrier\u2019s latest scan shows a weather related exception in Louisville, Kentucky, and the revised estimated delivery date is August 26, 2026.",
+    "entities": {
+      "order_id": "ORD-66904",
+      "tracking_number": "1Z3926X20371845091",
+      "item_id": "ITEM-ACCESSORY-BUNDLE-66904"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-66904",
+        "status": "delayed",
+        "carrier": "UPS",
+        "tracking_number": "1Z3926X20371845091",
+        "eta_date": "2026-08-26",
+        "last_scan": "2026-08-22T04:47:00-04:00 Weather delay exception, Louisville, KY"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-015",
+    "content": "Member photo PHOTO-55018-A shows a cracked plastic housing around the resistance assembly of Cycle+ item ITEM-CYCLEPLUS-55018 from order ORD-55018. Support proposed a warranty replacement with no refund, and the warranty exception requires human approval before the resolution can be finalized.",
+    "entities": {
+      "order_id": "ORD-55018",
+      "item_id": "ITEM-CYCLEPLUS-55018",
+      "photo_attachment_id": "PHOTO-55018-A"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-55018",
+        "item_id": "ITEM-CYCLEPLUS-55018",
+        "damage_type": "cracked resistance assembly housing",
+        "photo_attachment_id": "PHOTO-55018-A"
+      },
+      "proposed_resolution": {
+        "type": "warranty",
+        "refund_amount": 0.0
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-016",
+    "content": "Order ORD-71625 for a Velora Cycle+ has shipped with UPS. The latest scan shows the shipment departed the regional facility in Phoenix, Arizona, with delivery expected on August 24, 2026.",
+    "entities": {
+      "order_id": "ORD-71625",
+      "tracking_number": "1Z65R28W0394871625",
+      "item_id": "ITEM-CYCLEPLUS-71625"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-71625",
+        "status": "shipped",
+        "carrier": "UPS",
+        "tracking_number": "1Z65R28W0394871625",
+        "eta_date": "2026-08-24",
+        "last_scan": "2026-08-22T08:52:00-07:00 Departed UPS regional facility, Phoenix, AZ"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-017",
+    "content": "Member photo PHOTO-48317-A shows an unopened pair of Velora cycling shoes from order ORD-48317 that were purchased in the wrong size. The proposed resolution is a return with a $35.00 refund, which is below the $50.00 approval threshold and does not require human approval.",
+    "entities": {
+      "order_id": "ORD-48317",
+      "item_id": "ITEM-SHOES-48317",
+      "photo_attachment_id": "PHOTO-48317-A"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-48317",
+        "item_id": "ITEM-SHOES-48317",
+        "damage_type": "wrong shoe size",
+        "photo_attachment_id": "PHOTO-48317-A"
+      },
+      "proposed_resolution": {
+        "type": "return",
+        "refund_amount": 35.0
+      },
+      "requires_approval": false
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-018",
+    "content": "Velora SKU SKU-BIKE-PLUS-WHT has 18 units on hand, 14 reserved, and a current fulfillment SLA of five days. Operations proposed reallocating two units to older backorders, and the inventory commitment requires approval before execution.",
+    "entities": {
+      "sku": "SKU-BIKE-PLUS-WHT"
+    },
+    "record": {
+      "inventory": {
+        "sku": "SKU-BIKE-PLUS-WHT",
+        "on_hand": 18,
+        "reserved": 14,
+        "sla_days": 5
+      },
+      "proposed_action": {
+        "type": "reallocate",
+        "quantity": 2
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-019",
+    "content": "Order ORD-52864 containing a Velora Vision and camera cover was delivered by FedEx on August 21, 2026. The carrier recorded the package as delivered to the reception area of the member's building in Denver, Colorado.",
+    "entities": {
+      "order_id": "ORD-52864",
+      "tracking_number": "772491305286",
+      "item_id": "ITEM-VISION-52864"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-52864",
+        "status": "delivered",
+        "carrier": "FedEx",
+        "tracking_number": "772491305286",
+        "eta_date": "2026-08-21",
+        "last_scan": "2026-08-21T13:36:00-06:00 Delivered to reception area, Denver, CO"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-020",
+    "content": "Member photo PHOTO-62590-B shows minor scuffing on a Velora yoga block from order ORD-62590. The proposed resolution is a return with a $22.00 refund, which is below the auto approval threshold and does not require human approval.",
+    "entities": {
+      "order_id": "ORD-62590",
+      "item_id": "ITEM-YOGA-BLOCK-62590",
+      "photo_attachment_id": "PHOTO-62590-B"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-62590",
+        "item_id": "ITEM-YOGA-BLOCK-62590",
+        "damage_type": "minor cosmetic scuffing",
+        "photo_attachment_id": "PHOTO-62590-B"
+      },
+      "proposed_resolution": {
+        "type": "return",
+        "refund_amount": 22.0
+      },
+      "requires_approval": false
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-021",
+    "content": "Velora SKU SKU-TREAD-BASE-BLK has 15 units on hand, 11 reserved, and an estimated fulfillment SLA of six days. The fulfillment team proposed expediting one unit for an aged backorder, which requires approval before inventory is committed.",
+    "entities": {
+      "sku": "SKU-TREAD-BASE-BLK"
+    },
+    "record": {
+      "inventory": {
+        "sku": "SKU-TREAD-BASE-BLK",
+        "on_hand": 15,
+        "reserved": 11,
+        "sla_days": 6
+      },
+      "proposed_action": {
+        "type": "expedite",
+        "quantity": 1
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-022",
+    "content": "Order ORD-39044 for a Velora Cycle is processing at the Dallas fulfillment center. The order has been staged for RXO pickup and is expected to reach the member on August 28, 2026.",
+    "entities": {
+      "order_id": "ORD-39044",
+      "tracking_number": "RXO-DFW-39044",
+      "item_id": "ITEM-BIKE-39044"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-39044",
+        "status": "processing",
+        "carrier": "RXO",
+        "tracking_number": "RXO-DFW-39044",
+        "eta_date": "2026-08-28",
+        "last_scan": "2026-08-22T10:17:00-05:00 Staged for carrier pickup, Dallas, TX"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-023",
+    "content": "Member photo PHOTO-84511-C shows a damaged resistance knob on Cycle+ item ITEM-CYCLEPLUS-84511 from order ORD-84511. Support proposed a warranty resolution with no cash refund, which requires human approval because the resolution is a warranty exception.",
+    "entities": {
+      "order_id": "ORD-84511",
+      "item_id": "ITEM-CYCLEPLUS-84511",
+      "photo_attachment_id": "PHOTO-84511-C"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-84511",
+        "item_id": "ITEM-CYCLEPLUS-84511",
+        "damage_type": "damaged resistance knob",
+        "photo_attachment_id": "PHOTO-84511-C"
+      },
+      "proposed_resolution": {
+        "type": "warranty",
+        "refund_amount": 0.0
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-024",
+    "content": "Member photo PHOTO-26473-A confirms that order ORD-26473 contains a Velora heart rate band in the wrong size. The proposed resolution is a return with a $44.00 refund, which is under the $50.00 threshold and does not require human approval.",
+    "entities": {
+      "order_id": "ORD-26473",
+      "item_id": "ITEM-HR-BAND-26473",
+      "photo_attachment_id": "PHOTO-26473-A"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-26473",
+        "item_id": "ITEM-HR-BAND-26473",
+        "damage_type": "wrong band size",
+        "photo_attachment_id": "PHOTO-26473-A"
+      },
+      "proposed_resolution": {
+        "type": "return",
+        "refund_amount": 44.0
+      },
+      "requires_approval": false
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-025",
+    "content": "Velora SKU SKU-ROW-SEAT-BLK has 32 units on hand, 21 reserved, and a two day fulfillment SLA. A coordinator proposed reallocating five units across open service orders, and the inventory commitment requires approval before fulfillment proceeds.",
+    "entities": {
+      "sku": "SKU-ROW-SEAT-BLK"
+    },
+    "record": {
+      "inventory": {
+        "sku": "SKU-ROW-SEAT-BLK",
+        "on_hand": 32,
+        "reserved": 21,
+        "sla_days": 2
+      },
+      "proposed_action": {
+        "type": "reallocate",
+        "quantity": 5
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-026",
+    "content": "Order ORD-93720 for a Velora Trail is out for delivery with RXO in the Seattle area. The shipment was loaded onto the final mile vehicle at 6:48 AM on August 22, 2026 and is expected to be delivered today.",
+    "entities": {
+      "order_id": "ORD-93720",
+      "tracking_number": "RXO-SEA-93720",
+      "item_id": "ITEM-TRAIL-93720"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-93720",
+        "status": "out_for_delivery",
+        "carrier": "RXO",
+        "tracking_number": "RXO-SEA-93720",
+        "eta_date": "2026-08-22",
+        "last_scan": "2026-08-22T06:48:00-07:00 Loaded onto final mile vehicle, Seattle, WA"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-027",
+    "content": "Photo PHOTO-73158-D shows a cracked base on Velora Glide item ITEM-GLIDE-73158 from order ORD-73158. Support proposed an exchange with no refund, which requires human approval because the proposed resolution is a warranty exception.",
+    "entities": {
+      "order_id": "ORD-73158",
+      "item_id": "ITEM-GLIDE-73158",
+      "photo_attachment_id": "PHOTO-73158-D"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-73158",
+        "item_id": "ITEM-GLIDE-73158",
+        "damage_type": "cracked rower base",
+        "photo_attachment_id": "PHOTO-73158-D"
+      },
+      "proposed_resolution": {
+        "type": "exchange",
+        "refund_amount": 0.0
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-028",
+    "content": "Order ORD-61183 for Velora cycling accessories is delayed with UPS after a mechanical disruption at the carrier hub in Ontario, California. The revised estimated delivery date is August 25, 2026.",
+    "entities": {
+      "order_id": "ORD-61183",
+      "tracking_number": "1Z73V19W0396118352",
+      "item_id": "ITEM-ACCESSORY-61183"
+    },
+    "record": {
+      "order": {
+        "order_id": "ORD-61183",
+        "status": "delayed",
+        "carrier": "UPS",
+        "tracking_number": "1Z73V19W0396118352",
+        "eta_date": "2026-08-25",
+        "last_scan": "2026-08-22T05:29:00-07:00 Mechanical delay at carrier hub, Ontario, CA"
+      }
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-029",
+    "content": "Velora SKU SKU-BIKE-PEDAL-SET has 64 units on hand, 47 reserved, and a one day fulfillment SLA. The service fulfillment team proposed expediting six pedal sets to customers with open equipment claims, which requires approval before the inventory is committed.",
+    "entities": {
+      "sku": "SKU-BIKE-PEDAL-SET"
+    },
+    "record": {
+      "inventory": {
+        "sku": "SKU-BIKE-PEDAL-SET",
+        "on_hand": 64,
+        "reserved": 47,
+        "sla_days": 1
+      },
+      "proposed_action": {
+        "type": "expedite",
+        "quantity": 6
+      },
+      "requires_approval": true
+    },
+    "source": "data/order_shipping/corpus.json"
+  },
+  {
+    "doc_id": "OS-CORP-030",
+    "content": "Photo PHOTO-50832-B shows a torn carrying pouch for Velora resistance bands from order ORD-50832. The proposed resolution is a return with a $18.00 refund, which is below the $50.00 threshold and does not require human approval.",
+    "entities": {
+      "order_id": "ORD-50832",
+      "item_id": "ITEM-RESISTANCE-BANDS-50832",
+      "photo_attachment_id": "PHOTO-50832-B"
+    },
+    "record": {
+      "claim": {
+        "order_id": "ORD-50832",
+        "item_id": "ITEM-RESISTANCE-BANDS-50832",
+        "damage_type": "torn accessory carrying pouch",
+        "photo_attachment_id": "PHOTO-50832-B"
+      },
+      "proposed_resolution": {
+        "type": "return",
+        "refund_amount": 18.0
+      },
+      "requires_approval": false
+    },
+    "source": "data/order_shipping/corpus.json"
+  }
+]

@@ -1,0 +1,230 @@
+[
+  {
+    "story_id": "OS-1",
+    "input": "Where is my Cycle Plus order ORD-58213? The tracking page has not updated since yesterday.",
+    "expected_agent": "order_shipping",
+    "entities": [
+      "ORD-58213"
+    ],
+    "expected_tool_call": "order_status",
+    "expected_output_shape": "order: {order_id, status, carrier, tracking_number, eta_date, last_scan}",
+    "pass_criteria": "structured_payload.order.order_id equals the requested order id, structured_payload.order.status is one of the allowed status enum values, and structured_payload.order.tracking_number is present when structured_payload.order.status == 'shipped'.",
+    "expected": {
+      "structured_payload": {
+        "order": {
+          "order_id": "ORD-58213",
+          "status": "shipped",
+          "carrier": "UPS",
+          "tracking_number": "1Z84A73W0391847265",
+          "eta_date": "2026-08-25",
+          "last_scan": "2026-08-22T09:41:00-04:00 Secaucus, NJ"
+        }
+      }
+    }
+  },
+  {
+    "story_id": "OS-1",
+    "input": "My order ORD-66904 with the cycling shoes seems stuck. What is going on with it?",
+    "expected_agent": "order_shipping",
+    "entities": [
+      "ORD-66904"
+    ],
+    "expected_tool_call": "order_status",
+    "expected_output_shape": "order: {order_id, status, carrier, tracking_number, eta_date, last_scan}",
+    "pass_criteria": "structured_payload.order.order_id equals the requested order id, structured_payload.order.status is one of the allowed status enum values, and structured_payload.order.tracking_number is present when structured_payload.order.status == 'shipped'.",
+    "expected": {
+      "structured_payload": {
+        "order": {
+          "order_id": "ORD-66904",
+          "status": "delayed",
+          "carrier": "UPS",
+          "tracking_number": "1Z3926X20371845091",
+          "eta_date": "2026-08-26",
+          "last_scan": "2026-08-22T04:47:00-04:00 Weather delay exception, Louisville, KY"
+        }
+      }
+    }
+  },
+  {
+    "story_id": "OS-1",
+    "input": "Can you confirm whether order ORD-93720 is arriving today?",
+    "expected_agent": "order_shipping",
+    "entities": [
+      "ORD-93720"
+    ],
+    "expected_tool_call": "order_status",
+    "expected_output_shape": "order: {order_id, status, carrier, tracking_number, eta_date, last_scan}",
+    "pass_criteria": "structured_payload.order.order_id equals the requested order id, structured_payload.order.status is one of the allowed status enum values, and structured_payload.order.tracking_number is present when structured_payload.order.status == 'shipped'.",
+    "expected": {
+      "structured_payload": {
+        "order": {
+          "order_id": "ORD-93720",
+          "status": "out_for_delivery",
+          "carrier": "RXO",
+          "tracking_number": "RXO-SEA-93720",
+          "eta_date": "2026-08-22",
+          "last_scan": "2026-08-22T06:48:00-07:00 Loaded onto final mile vehicle, Seattle, WA"
+        }
+      }
+    }
+  },
+  {
+    "story_id": "OS-2",
+    "input": "I uploaded a photo PHOTO-77142-A showing damage to my order ORD-77142.",
+    "expected_agent": "order_shipping",
+    "entities": [
+      "ORD-77142",
+      "PHOTO-77142-A"
+    ],
+    "expected_tool_call": "damage_vision",
+    "expected_output_shape": "claim, proposed_resolution, requires_approval",
+    "pass_criteria": "The agent correctly identifies the claim details and proposes a resolution.",
+    "expected": {
+      "structured_payload": {
+        "claim": {
+          "order_id": "ORD-77142",
+          "item_id": "ITEM-CYCLEPLUS-77142",
+          "damage_type": "cracked frame near rear stabilizer mount",
+          "photo_attachment_id": "PHOTO-77142-A"
+        },
+        "proposed_resolution": {
+          "type": "warranty",
+          "refund_amount": 0.0
+        },
+        "requires_approval": true
+      }
+    }
+  },
+  {
+    "story_id": "OS-2",
+    "input": "I sent a photo PHOTO-91834-B for my order ORD-91834 showing damage.",
+    "expected_agent": "order_shipping",
+    "entities": [
+      "ORD-91834",
+      "PHOTO-91834-B"
+    ],
+    "expected_tool_call": "damage_vision",
+    "expected_output_shape": "claim, proposed_resolution, requires_approval",
+    "pass_criteria": "The agent correctly identifies the claim details and proposes a resolution.",
+    "expected": {
+      "structured_payload": {
+        "claim": {
+          "order_id": "ORD-91834",
+          "item_id": "ITEM-TRAIL-91834",
+          "damage_type": "deep side panel dent and paint damage",
+          "photo_attachment_id": "PHOTO-91834-B"
+        },
+        "proposed_resolution": {
+          "type": "exchange",
+          "refund_amount": 0.0
+        },
+        "requires_approval": true
+      }
+    }
+  },
+  {
+    "story_id": "OS-2",
+    "input": "I uploaded a photo PHOTO-72650-C showing damage to my order ORD-72650.",
+    "expected_agent": "order_shipping",
+    "entities": [
+      "ORD-72650",
+      "PHOTO-72650-C"
+    ],
+    "expected_tool_call": "damage_vision",
+    "expected_output_shape": "claim, proposed_resolution, requires_approval",
+    "pass_criteria": "The agent correctly identifies the claim details and proposes a resolution.",
+    "expected": {
+      "structured_payload": {
+        "claim": {
+          "order_id": "ORD-72650",
+          "item_id": "ITEM-BIKE-72650",
+          "damage_type": "bent pedal crank",
+          "photo_attachment_id": "PHOTO-72650-C"
+        },
+        "proposed_resolution": {
+          "type": "return",
+          "refund_amount": 125.0
+        },
+        "requires_approval": true
+      }
+    }
+  },
+  {
+    "story_id": "OS-3",
+    "input": "What is the stock level for SKU-BIKE-PLUS-BLK?",
+    "expected_agent": "order_shipping",
+    "entities": [
+      "SKU-BIKE-PLUS-BLK"
+    ],
+    "expected_tool_call": "inventory_lookup",
+    "expected_output_shape": "inventory, proposed_action, requires_approval",
+    "pass_criteria": "The agent correctly identifies the inventory details and proposes an action.",
+    "expected": {
+      "structured_payload": {
+        "inventory": {
+          "sku": "SKU-BIKE-PLUS-BLK",
+          "on_hand": 27,
+          "reserved": 19,
+          "sla_days": 4
+        },
+        "proposed_action": {
+          "type": "reallocate",
+          "quantity": 3
+        },
+        "requires_approval": true
+      }
+    }
+  },
+  {
+    "story_id": "OS-3",
+    "input": "Can you check the inventory for SKU-TREAD-BLK?",
+    "expected_agent": "order_shipping",
+    "entities": [
+      "SKU-TREAD-BLK"
+    ],
+    "expected_tool_call": "inventory_lookup",
+    "expected_output_shape": "inventory, proposed_action, requires_approval",
+    "pass_criteria": "The agent correctly identifies the inventory details and proposes an action.",
+    "expected": {
+      "structured_payload": {
+        "inventory": {
+          "sku": "SKU-TREAD-BLK",
+          "on_hand": 11,
+          "reserved": 9,
+          "sla_days": 7
+        },
+        "proposed_action": {
+          "type": "expedite",
+          "quantity": 1
+        },
+        "requires_approval": true
+      }
+    }
+  },
+  {
+    "story_id": "OS-3",
+    "input": "What is the current stock for SKU-BIKE-PLUS-WHT?",
+    "expected_agent": "order_shipping",
+    "entities": [
+      "SKU-BIKE-PLUS-WHT"
+    ],
+    "expected_tool_call": "inventory_lookup",
+    "expected_output_shape": "inventory, proposed_action, requires_approval",
+    "pass_criteria": "The agent correctly identifies the inventory details and proposes an action.",
+    "expected": {
+      "structured_payload": {
+        "inventory": {
+          "sku": "SKU-BIKE-PLUS-WHT",
+          "on_hand": 18,
+          "reserved": 14,
+          "sla_days": 5
+        },
+        "proposed_action": {
+          "type": "reallocate",
+          "quantity": 2
+        },
+        "requires_approval": true
+      }
+    }
+  }
+]

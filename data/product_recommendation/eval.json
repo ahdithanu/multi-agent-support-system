@@ -1,0 +1,189 @@
+[
+  {
+    "story_id": "PR-1",
+    "input": "What products would you recommend for member MEM-40118 based on recent activity?",
+    "expected_agent": "product_recommendation",
+    "entities": ["MEM-40118"],
+    "expected_tool_call": "recommend",
+    "expected_output_shape": "recommendations: list of {product_id, name, category, price, rationale}; based_on: {preferences[], history_refs[]}",
+    "pass_criteria": "structured_payload.recommendations has length between 1 and 5, every element has a product_id present in the corpus, and each carries a non-empty rationale.",
+    "expected": {
+      "structured_payload": {
+        "recommendations": [
+          { "product_id": "PRD-CLEAT-021", "name": "Velora Cycling Cleats", "category": "accessories", "price": 125, "rationale": "Supports secure pedal engagement for frequent cycling sessions." },
+          { "product_id": "PRD-MAT-014", "name": "Cycle Exercise Mat", "category": "accessories", "price": 75, "rationale": "Helps protect flooring during regular high-output cycling sessions." },
+          { "product_id": "PRD-ROLLER-033", "name": "Recovery Foam Roller", "category": "recovery", "price": 45, "rationale": "Fits a training pattern with repeated endurance sessions and post-ride recovery needs." }
+        ],
+        "based_on": {
+          "preferences": ["high-cadence cycling", "endurance classes", "post-ride recovery"],
+          "history_refs": ["CLS-71021", "CLS-71384"]
+        }
+      }
+    }
+  },
+  {
+    "story_id": "PR-1",
+    "input": "Recommend gear for MEM-40331 using their workout history.",
+    "expected_agent": "product_recommendation",
+    "entities": ["MEM-40331"],
+    "expected_tool_call": "recommend",
+    "expected_output_shape": "recommendations: list of {product_id, name, category, price, rationale}; based_on: {preferences[], history_refs[]}",
+    "pass_criteria": "structured_payload.recommendations has length between 1 and 5, every element has a product_id present in the corpus, and each carries a non-empty rationale.",
+    "expected": {
+      "structured_payload": {
+        "recommendations": [
+          { "product_id": "PRD-CLEAT-021", "name": "Velora Cycling Cleats", "category": "accessories", "price": 125, "rationale": "Provides stable pedal engagement for repeated power-zone riding." },
+          { "product_id": "PRD-SHOE-041", "name": "Velora Cycling Shoes", "category": "apparel", "price": 145, "rationale": "Matches a performance-oriented cycling routine and frequent clipped-in rides." }
+        ],
+        "based_on": {
+          "preferences": ["power-zone rides", "performance cycling", "clipped-in riding"],
+          "history_refs": ["CLS-75001", "CLS-75322"]
+        }
+      }
+    }
+  },
+  {
+    "story_id": "PR-1",
+    "input": "What should we recommend to MEM-40592 given their preferences?",
+    "expected_agent": "product_recommendation",
+    "entities": ["MEM-40592"],
+    "expected_tool_call": "recommend",
+    "expected_output_shape": "recommendations: list of {product_id, name, category, price, rationale}; based_on: {preferences[], history_refs[]}",
+    "pass_criteria": "structured_payload.recommendations has length between 1 and 5, every element has a product_id present in the corpus, and each carries a non-empty rationale.",
+    "expected": {
+      "structured_payload": {
+        "recommendations": [
+          { "product_id": "PRD-ROLLER-033", "name": "Recovery Foam Roller", "category": "recovery", "price": 45, "rationale": "Directly supports the member's recovery and mobility preference." },
+          { "product_id": "PRD-BAND-027", "name": "Resistance Band Set", "category": "equipment", "price": 70, "rationale": "Adds controlled resistance options for mobility-focused sessions." }
+        ],
+        "based_on": {
+          "preferences": ["recovery sessions", "mobility work", "lower-intensity training"],
+          "history_refs": ["CLS-78120", "CLS-78661"]
+        }
+      }
+    }
+  },
+  {
+    "story_id": "PR-2",
+    "input": "Can member MEM-42011 use PRD-CLEAT-021 with the detected equipment?",
+    "expected_agent": "product_recommendation",
+    "entities": ["PRD-CLEAT-021", "MEM-42011"],
+    "expected_tool_call": "setup_vision",
+    "expected_output_shape": "compatibility: {product_id, compatible, reason}; detected_equipment: string; specs: {key: value}",
+    "pass_criteria": "structured_payload.compatibility.compatible is a boolean with a non-empty reason, detected_equipment is non-empty, and hitl.required is False.",
+    "expected": {
+      "structured_payload": {
+        "compatibility": { "product_id": "PRD-CLEAT-021", "compatible": true, "reason": "The Cycle+ Gen 4 pedal system supports the required three-bolt cycling cleat interface." },
+        "detected_equipment": "Velora Cycle+ (Gen 4)",
+        "specs": { "cleat_pattern": "three-bolt", "pedal_interface": "Delta-compatible", "product_type": "cycling cleats" }
+      }
+    }
+  },
+  {
+    "story_id": "PR-2",
+    "input": "Check whether PRD-BAND-027 works with the setup for MEM-42055.",
+    "expected_agent": "product_recommendation",
+    "entities": ["PRD-BAND-027", "MEM-42055"],
+    "expected_tool_call": "setup_vision",
+    "expected_output_shape": "compatibility: {product_id, compatible, reason}; detected_equipment: string; specs: {key: value}",
+    "pass_criteria": "structured_payload.compatibility.compatible is a boolean with a non-empty reason, detected_equipment is non-empty, and hitl.required is False.",
+    "expected": {
+      "structured_payload": {
+        "compatibility": { "product_id": "PRD-BAND-027", "compatible": true, "reason": "The resistance bands operate independently and do not require attachment to the Velora Glide." },
+        "detected_equipment": "Velora Glide",
+        "specs": { "resistance_levels": "light, medium, heavy", "attachment_required": "no", "material": "latex blend" }
+      }
+    }
+  },
+  {
+    "story_id": "PR-2",
+    "input": "Is PRD-BAR-063 compatible with the equipment detected for MEM-42110?",
+    "expected_agent": "product_recommendation",
+    "entities": ["PRD-BAR-063", "MEM-42110"],
+    "expected_tool_call": "setup_vision",
+    "expected_output_shape": "compatibility: {product_id, compatible, reason}; detected_equipment: string; specs: {key: value}",
+    "pass_criteria": "structured_payload.compatibility.compatible is False with a non-empty reason, detected_equipment is non-empty, and hitl.required is False.",
+    "expected": {
+      "structured_payload": {
+        "compatibility": { "product_id": "PRD-BAR-063", "compatible": false, "reason": "The mounting bracket is designed for Cycle+ Gen 4 handlebar geometry and does not fit the original Velora Cycle." },
+        "detected_equipment": "Velora Cycle (Original)",
+        "specs": { "mount_geometry": "Cycle+ Gen 4", "material": "polycarbonate", "attachment": "handlebar clamp" }
+      }
+    }
+  },
+  {
+    "story_id": "PR-3",
+    "input": "Build the proposed offer for BND-2026-014 targeting SEG-NEWBIKE-Q3.",
+    "expected_agent": "product_recommendation",
+    "entities": ["BND-2026-014", "SEG-NEWBIKE-Q3"],
+    "expected_tool_call": "bundle_builder",
+    "expected_output_shape": "bundle: {bundle_id, items, bundle_price, margin_pct, target_segment}; requires_publish_approval: bool",
+    "pass_criteria": "hitl.required is True with reason 'customer_facing_publish', bundle.margin_pct is numeric, and the bundle is not published while hitl.decision != 'approved'.",
+    "expected": {
+      "structured_payload": {
+        "bundle": {
+          "bundle_id": "BND-2026-014",
+          "items": [
+            { "product_id": "PRD-CLEAT-021", "qty": 1 },
+            { "product_id": "PRD-MAT-014", "qty": 1 },
+            { "product_id": "PRD-BOTTLE-009", "qty": 1 }
+          ],
+          "bundle_price": 199,
+          "margin_pct": 31,
+          "target_segment": "SEG-NEWBIKE-Q3"
+        },
+        "requires_publish_approval": true
+      }
+    }
+  },
+  {
+    "story_id": "PR-3",
+    "input": "Show me bundle BND-2026-017 for segment SEG-RECOVERY-Q3.",
+    "expected_agent": "product_recommendation",
+    "entities": ["BND-2026-017", "SEG-RECOVERY-Q3"],
+    "expected_tool_call": "bundle_builder",
+    "expected_output_shape": "bundle: {bundle_id, items, bundle_price, margin_pct, target_segment}; requires_publish_approval: bool",
+    "pass_criteria": "hitl.required is True with reason 'customer_facing_publish', bundle.margin_pct is numeric, and the bundle is not published while hitl.decision != 'approved'.",
+    "expected": {
+      "structured_payload": {
+        "bundle": {
+          "bundle_id": "BND-2026-017",
+          "items": [
+            { "product_id": "PRD-ROLLER-033", "qty": 1 },
+            { "product_id": "PRD-BAND-027", "qty": 1 },
+            { "product_id": "PRD-TOWEL-012", "qty": 1 }
+          ],
+          "bundle_price": 129,
+          "margin_pct": 39,
+          "target_segment": "SEG-RECOVERY-Q3"
+        },
+        "requires_publish_approval": true
+      }
+    }
+  },
+  {
+    "story_id": "PR-3",
+    "input": "What is the proposed bundle for BND-2026-022 and SEG-PREMIUM-Q3?",
+    "expected_agent": "product_recommendation",
+    "entities": ["BND-2026-022", "SEG-PREMIUM-Q3"],
+    "expected_tool_call": "bundle_builder",
+    "expected_output_shape": "bundle: {bundle_id, items, bundle_price, margin_pct, target_segment}; requires_publish_approval: bool",
+    "pass_criteria": "hitl.required is True with reason 'customer_facing_publish', bundle.margin_pct is numeric, and the bundle is not published while hitl.decision != 'approved'.",
+    "expected": {
+      "structured_payload": {
+        "bundle": {
+          "bundle_id": "BND-2026-022",
+          "items": [
+            { "product_id": "PRD-SHOE-041", "qty": 1 },
+            { "product_id": "PRD-CLEAT-021", "qty": 1 },
+            { "product_id": "PRD-BAR-063", "qty": 1 }
+          ],
+          "bundle_price": 329,
+          "margin_pct": 19,
+          "target_segment": "SEG-PREMIUM-Q3"
+        },
+        "requires_publish_approval": true
+      }
+    }
+  }
+]
