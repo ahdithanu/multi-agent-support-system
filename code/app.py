@@ -340,6 +340,21 @@ def root() -> dict:
     }
 
 
+@app.get("/whoami")
+def whoami(request: Request) -> dict:
+    """Diagnostic: what the proxy chain actually delivers, and the key derived
+    from it. Returns only the caller's own address, nothing about anyone else.
+    Kept because picking the wrong index in X-Forwarded-For silently disables
+    the rate limit, and that is not something to guess at."""
+    fwd = request.headers.get("x-forwarded-for", "")
+    return {
+        "x_forwarded_for_raw": fwd,
+        "parsed_hops": [p.strip() for p in fwd.split(",") if p.strip()],
+        "socket_peer": request.client.host if request.client else None,
+        "rate_limit_key_in_use": _client_key(request),
+    }
+
+
 @app.post("/query")
 def query(req: QueryRequest, request: Request) -> dict:
     allowed, retry_after = LIMITER.check(_client_key(request))
