@@ -188,10 +188,22 @@ LIMITER = _RateLimiter(RATE_LIMIT_PER_MIN)
 
 
 def _client_key(request: Request) -> str:
-    """Render terminates TLS upstream, so the socket peer is the proxy."""
+    """Render terminates TLS upstream, so the socket peer is the proxy.
+
+    X-Forwarded-For is "client, proxy1, proxy2...", and each hop APPENDS. The
+    leftmost entry is therefore whatever the caller chose to send, so keying on
+    it lets anyone mint a fresh bucket with one header - verified against the
+    live deploy before this fix. The rightmost entry is the one Render's own edge
+    appended, which a caller cannot forge, so that is the key.
+
+    Behind a different host with a different number of proxies this index would
+    need to change; it is correct for one trusted edge.
+    """
     fwd = request.headers.get("x-forwarded-for", "")
     if fwd:
-        return fwd.split(",")[0].strip()
+        parts = [p.strip() for p in fwd.split(",") if p.strip()]
+        if parts:
+            return parts[-1]
     return request.client.host if request.client else "unknown"
 
 
