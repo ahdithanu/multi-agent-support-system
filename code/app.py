@@ -187,23 +187,38 @@ RATE_LIMIT_PER_MIN = int(os.environ.get("RATE_LIMIT_PER_MIN", "20"))
 LIMITER = _RateLimiter(RATE_LIMIT_PER_MIN)
 
 
+# Number of proxies that append to X-Forwarded-For between the client and this
+# process. MEASURED against the live deploy via /whoami, not assumed:
+#
+#   plain    76.149.74.61, 172.68.174.78, 10.195.142.189
+#   spoofed  203.0.113.77, 76.149.74.61, 172.68.174.18, 10.195.142.189
+#
+# so the last two hops are the CDN edge and Render's internal router. Both
+# rotate per request, which is why keying on the rightmost entry silently
+# disabled the limiter: every request looked like a new client.
+TRUSTED_PROXY_HOPS = int(os.environ.get("TRUSTED_PROXY_HOPS", "2"))
+
+
 def _client_key(request: Request) -> str:
-    """Render terminates TLS upstream, so the socket peer is the proxy.
+    """The client address, counted from the trusted end of X-Forwarded-For.
 
-    X-Forwarded-For is "client, proxy1, proxy2...", and each hop APPENDS. The
-    leftmost entry is therefore whatever the caller chose to send, so keying on
-    it lets anyone mint a fresh bucket with one header - verified against the
-    live deploy before this fix. The rightmost entry is the one Render's own edge
-    appended, which a caller cannot forge, so that is the key.
+    Each hop APPENDS, so anything a caller sends is pushed to the left. Counting
+    inward from the right therefore lands on the real client no matter how many
+    entries the caller invents, which is what closes the trivial bypass of
+    setting the header yourself. Keying on the leftmost entry trusts caller
+    input; keying on the rightmost keys on a rotating proxy. Both were tried
+    against the live deploy before this.
 
-    Behind a different host with a different number of proxies this index would
-    need to change; it is correct for one trusted edge.
+    TRUSTED_PROXY_HOPS is correct for THIS topology. Behind a different host, or
+    with a CDN added or removed, it has to be re-measured with /whoami.
     """
     fwd = request.headers.get("x-forwarded-for", "")
-    if fwd:
-        parts = [p.strip() for p in fwd.split(",") if p.strip()]
-        if parts:
-            return parts[-1]
+    parts = [p.strip() for p in fwd.split(",") if p.strip()]
+    if parts:
+        idx = len(parts) - 1 - TRUSTED_PROXY_HOPS
+        # Fewer hops than expected means we are not behind the measured chain
+        # (local run, direct hit); the leftmost entry is the best available.
+        return parts[idx] if idx >= 0 else parts[0]
     return request.client.host if request.client else "unknown"
 
 
