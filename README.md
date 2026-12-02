@@ -58,11 +58,17 @@ data. Refusing is the correct output there, not a degraded one.
 
 ## Failure analysis
 
-Three defects surfaced during implementation, all producing confident wrong answers
-rather than errors, all caught by the eval harness. Root cause and fixes are documented
-in section 7 of the notebook. The short version: resolution depends on entity keys
-being unique identifiers, and when a key is non-unique or absent the confidence
-guarantee silently disappears.
+Four defects surfaced during implementation. All four produced confident wrong
+answers rather than errors, and all four were caught by the eval harness rather than
+by reading the code. The short version: resolution depends on entity keys being unique
+identifiers, and when a key is non-unique or absent the confidence guarantee silently
+disappears.
+
+A fifth is documented alongside them. It was found later, while adding the per-response
+trace, and the harness did not catch it because the harness asserts on outcomes and the
+outcome was correct. Only the recorded reason for a refusal was wrong.
+
+Root cause and fixes for all five: [FINDINGS.md](FINDINGS.md).
 
 ## Use of generative AI
 
