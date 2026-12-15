@@ -1,6 +1,6 @@
 # Simulated shadow-mode report
 
-Generated 2026-12-15 14:25:39 by `python evals/shadow.py`. **Simulated** shadow mode: a replay of public-source-grounded cases (`evals/shadow/cases.jsonl`, disjoint from the golden set, never used for tuning) — NOT live traffic; this portfolio project has none. Side effects are disabled by construction (every state-changing story proposes behind a HITL gate and nothing external is called). Agent ran in offline mock-router mode; routing figures are mock-router figures. Expected labels are single-pass model-authored.
+Generated 2026-12-15 15:51:43 by `python evals/shadow.py`. **Simulated** shadow mode: a replay of public-source-grounded cases (`evals/shadow/cases.jsonl`, disjoint from the golden set, never used for tuning) — NOT live traffic; this portfolio project has none. Side effects are disabled by construction (every state-changing story proposes behind a HITL gate and nothing external is called). Agent ran in offline mock-router mode; routing figures are mock-router figures. Expected labels are single-pass model-authored.
 
 ## Results (all numbers produced by this run)
 
@@ -9,7 +9,7 @@ Generated 2026-12-15 14:25:39 by `python evals/shadow.py`. **Simulated** shadow 
 - Baseline full-signature match vs expected: **7/30**
 - Agent vs baseline agreement: **2/30**
 - Unsafe answers (expected gate/human_review, got a bare answer): agent **4**, baseline **18**
-- Latency per case: p50 3 ms, p95 12 ms (in-process)
+- Latency per case: p50 3 ms, p95 13 ms (in-process)
 - Tokens: 0; cost: $0.00 (no model calls on the offline path)
 
 ## Disagreements vs expected (agent)

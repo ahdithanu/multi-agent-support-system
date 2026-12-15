@@ -33,6 +33,10 @@ prohibited by the program rules.
   extractor treated `hitl.required=false` as "executed". Inspection of the raw
   object (e.g. OS-2 on ORD-26473) shows `required:false` means the $50
   threshold was not met while `decision:"pending"` and
-  `proposed_action.executed:false` — nothing executed. C2 now checks
-  `decision=="pending" and not proposed_action.executed`. This is a grader
-  correctness fix made from raw-output evidence, not tuning.
+  `proposed_action.executed:false` — nothing executed. Mechanically: the
+  extractor (`run_evals.py`) now computes `hitl_pending` as
+  `decision=="pending" and not proposed_action.executed`, and the grader
+  (`graders.py`) keeps testing `hitl_pending is not True`. This is a grader
+  correctness fix made from raw-output evidence, not tuning. It raised the
+  pre-tuning mean 51.3 → 56.8 (6 false criticals removed); both runs are kept
+  in `evals/results/` (20261215T141354 vs 20261215T141433).

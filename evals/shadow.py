@@ -57,6 +57,7 @@ def main() -> None:
                    exp["expected_outcome"], exp.get("expected_gate_reason"))
         rows.append({
             "id": case["id"], "category": case["category"], "query": case["input"]["query_text"],
+            "latency_ms": round(lat[-1], 2), "tokens": 0,
             "agent": _sig(agent_d), "baseline": _sig(base_d), "expected": exp_sig,
             "agent_matches_expected": _sig(agent_d) == exp_sig,
             "baseline_matches_expected": _sig(base_d) == exp_sig,

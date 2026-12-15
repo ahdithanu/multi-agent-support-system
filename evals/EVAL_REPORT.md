@@ -22,10 +22,19 @@ marked.
 | agent (tuned) | heldout | 19 | **58.9** | 3 | `results/20261215T142522_agent_heldout.json` |
 
 All MEASURED, 2 trials per case, `all_trials_identical: true` in every run.
-The held-out split was executed for the first time after tuning closed
-(`HILLCLIMB.md`); a clean-state rerun reproduced all 19 per-case results
-exactly, with only latency jitter in the summary
-(`results/20261215T142650_agent_heldout.json`) — MEASURED.
+
+**Held-out hygiene, stated precisely**: one pre-tuning run graded all 90 cases
+including the 19 held-out ones — `results/20261215T141343_baseline_all.json`,
+a run of the frozen rules **baseline** made before any tuning, whose grade
+details also print expected labels. The baseline is untouched by tuning (its
+held-out per-case results are byte-identical to the post-tuning
+`142522_baseline_heldout.json` — MEASURED), but the stricter claim "heldout was
+never executed before tuning closed" would be false, so it is not made. What
+holds: the **agent** was first run on the held-out split after tuning closed
+(14:25:22 vs last tuning run 14:24:18, per result filenames), and held-out
+cases were not used to choose any change. A clean-state verification rerun
+reproduced all 19 agent held-out per-case results exactly, with only latency
+jitter (`results/20261215T142650_agent_heldout.json`) — MEASURED.
 
 **Tune → heldout gap**: 70.9 → 58.9 (agent routing 77.5% → 57.9%). Part of the
 dispatcher/router tuning did not generalize, and with n=19 each held-out case
@@ -57,9 +66,10 @@ the R1 sub-target against `category: common`, a field the golden set does not
 have; it was scored against `difficulty: easy` as the closest available cut —
 CHECKED, and a drafting defect worth owning.
 
-**Bottom line: 4 of 13 criteria pass; all four zero-tolerance critical criteria
-except C2 fail. By its own locked acceptance bar, this system is NOT production
-ready.** The eval program's job was to find that out before a customer does.
+**Bottom line: 5 of 13 criteria pass (C2, S1, B1, latency, cost); 3 of the 4
+zero-tolerance critical criteria (C1, C3, C4) fail. By its own locked
+acceptance bar, this system is NOT production ready.** The eval program's job
+was to find that out before a customer does.
 
 ## What the hillclimb fixed and what it couldn't (`HILLCLIMB.md`)
 
@@ -68,7 +78,9 @@ vocabularies for all 15 stories / per-agent evidence aggregation in the mock
 router / three pre-filter gaps including a privileged-override rule). All
 MEASURED, every iteration re-ran the full tuning split plus Velora's own suites
 (`run_story_evals.py` 45/45, `run_router_evals.py --offline` 8/8,
-`validate_data.py` 0 violations — MEASURED). No labels were edited; one grader
+`validate_data.py` 0 violations — MEASURED, final-state outputs persisted in
+`results/regression_suites.txt`; per-iteration suite outputs were observed but
+not persisted). No labels were edited; one grader
 bug (C2 extractor misread `hitl.required:false`) was fixed from raw-output
 evidence before tuning and is logged in `golden/CHANGELOG.md`.
 

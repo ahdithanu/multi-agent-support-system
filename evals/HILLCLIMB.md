@@ -2,8 +2,11 @@
 
 All numbers below are MEASURED from `evals/run_evals.py --system agent --split tune`
 (2 trials per case, deterministic: every run reported `all_trials_identical`).
-The held-out split (n=19) was not executed or inspected at any point during tuning;
-it is run exactly once, after this log was closed (see EVAL_REPORT.md).
+The held-out split (n=19) was never used to choose a change, and the **agent**
+was first run on it after this log closed; one pre-tuning run of the frozen
+baseline did grade all 90 cases including heldout
+(`results/20261215T141343_baseline_all.json` — disclosed in EVAL_REPORT.md,
+which also records the post-closure verification rerun).
 Labels were not edited during tuning. The one grader correction (a C2 extractor
 bug, fixed from raw-output evidence before any tuning) is logged in
 `golden/CHANGELOG.md`.
@@ -29,8 +32,10 @@ stories, grounded in each contract's `responsibility`/story text, plus an
 import-time assertion that every dispatchable story has a non-empty, distinct
 term set. Mid-iteration fixes: added fraud-review terms (`flagged`, `lock`,
 `fraud signal`, `address change`) to MF-1 after Velora's own suite regressed
-45→44 on an MF-1 row; removed substring-redundant OS-1 terms
-(`tracking`/`delivery`) that double-counted one mention.
+45→44 on an MF-1 row (observed in-session; the mid-iteration suite output was
+not persisted — the final state's 45/45 is in `results/regression_suites.txt`);
+removed substring-redundant OS-1 terms (`tracking`/`delivery`) that
+double-counted one mention.
 
 **Result**: mean 56.8 → 58.9, story acc 0.493 → 0.592, gates 14 → 19/29.
 Criticals stayed at 13 but recomposed: 4 story-dispatch criticals fixed, and
@@ -46,7 +51,9 @@ ORD-50832, payload returns ORD-64109). Regression: `run_story_evals.py` 45/45,
 evidence was one-sided (14/71 over-clarified). Replaced with per-agent
 aggregation (sum of each agent's top-4 row scores) and a margin computed
 *between agents*. K chosen by sweep on the tuning split only
-(k=2: 46/71 routed ok; k=3: 49; k=4: 52, plateau through k=12).
+(k=2: 46/71 routed ok; k=3: 49; k=4: 52, plateau through k=12 — observed
+mid-iteration, before iteration 3; a reproducible final-state rerun of the
+sweep, same plateau shape, is persisted in `results/hillclimb_k_sweep.txt`).
 
 **Result**: mean 58.9 → 66.5, agent acc 0.620 → 0.732, story acc → 0.718,
 gates 25/29, over-clarify 14 → 6 (8.5%, inside the M2 ≤10% target).

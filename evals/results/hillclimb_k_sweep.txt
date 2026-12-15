@@ -1,0 +1,10 @@
+# Iteration-2 k-sweep, rerun for the record against the FINAL code state
+# (HILLCLIMB.md's sweep ran mid-iteration-2, before iteration-3 pre-filter
+# changes, so absolute numbers differ; the k=4 plateau shape is the same).
+# Reproduce: the script in this file's generating commit / HILLCLIMB.md.
+k= 2 routing_ok=49/71 over_clarify=11
+k= 3 routing_ok=52/71 over_clarify=8
+k= 4 routing_ok=55/71 over_clarify=4
+k= 5 routing_ok=55/71 over_clarify=4
+k= 8 routing_ok=55/71 over_clarify=4
+k=12 routing_ok=55/71 over_clarify=4

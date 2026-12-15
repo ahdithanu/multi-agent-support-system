@@ -1,0 +1,12 @@
+=== run_story_evals.py (2026-12-15T15:51:44Z) ===
+  [PASS] PR-3 cite=PR-CORP-029 conf=1.0 gated
+
+45/45 eval rows pass
+
+=== run_router_evals.py --offline ===
+  Policy gate: 8/8  (offline subset)
+    competitor_analysis_declined 4/4
+    medical_adjacent_query       4/4
+
+=== validate_data.py ===
+0 violation(s)
