@@ -1188,12 +1188,56 @@ HANDLERS = {agent: make_dispatcher(agent) for agent in STORY_HANDLERS}
 # and retrieval breaks ties only when intent cannot separate the stories.
 
 STORY_INTENT_TERMS = {
+    # order_shipping — OS-1: "real-time updates on order status, shipping
+    # timelines, and delivery issues."
+    # ("track" also covers "tracking", "deliver" covers "delivery": terms are
+    # substring-matched, so redundant variants would double-count one mention.)
+    "OS-1": {"where", "status", "track", "carrier", "eta", "deliver",
+             "arrive", "shipped", "late", "delayed"},
+    # OS-2: "returns, exchanges, or warranty policies" + damage-claim story.
+    "OS-2": {"return", "refund", "exchange", "warranty", "damag", "broken",
+             "bent", "dent", "crack", "defect", "cancel", "protection plan"},
+    # OS-3: "inventory management or fulfillment process queries."
+    "OS-3": {"inventory", "stock", "sku", "backorder", "warehouse",
+             "fulfillment", "units", "commit", "reallocat", "expedite", "sla"},
+    # membership_fraud — MF-1: suspicious activity / account security.
+    "MF-1": {"suspicious", "unauthorized", "hack", "compromis", "not me",
+             "wasn't me", "didn't make", "don't recognize", "secure my",
+             "secure it", "breach", "failed attempt", "flagged", "lock",
+             "fraud signal", "address change"},
+    # MF-2: authentication troubleshooting (login/password problems).
+    "MF-2": {"password", "reset", "can't log", "cannot log", "can't sign",
+             "locked out", "2fa", "two-factor", "authentication",
+             "verification code"},
+    # MF-3: payment disputes and billing questions.
+    "MF-3": {"charge", "billing", "billed", "dispute", "chargeback", "twice",
+             "double", "duplicate", "membership fee", "pause my membership",
+             "cancel my membership", "subscription"},
     "BM-1": {"campaign", "promotion", "discount", "offer", "active", "status",
              "end date", "console", "details", "running"},
     "BM-2": {"draft", "content", "strategy", "plan", "messaging", "copy",
              "cadence", "channels", "audience", "write", "create"},
     "BM-3": {"brand", "nps", "sentiment", "mention", "performance", "competitor",
              "rank", "compare", "perception", "trailing"},
+    # data_science — DS-1: fitness insights over member activity.
+    "DS-1": {"trend", "cohort", "progress", "over time", "improve",
+             "training load", "stats", "insight"},
+    # DS-2: explain what an analytics metric means / how it is computed.
+    "DS-2": {"what does", "mean", "explain", "calculated", "definition",
+             "how is", "strive", "ftp"},
+    # DS-3: movement/form feedback ("form" alone would substring-match
+    # "performance", so anchored phrases only).
+    "DS-3": {"my form", "form check", "posture", "technique", "alignment",
+             "position"},
+    # product_recommendation — PR-1: personalized recommendations.
+    "PR-1": {"recommend", "suggest", "which bike", "best for", "right for",
+             "need to start", "based on their", "what accessories"},
+    # PR-2: compatibility checks between products.
+    "PR-2": {"compatible", "compatibility", "work with", "works with",
+             "fit my", "supported", "connect", "use with"},
+    # PR-3: cross-sell bundle assembly.
+    "PR-3": {"bundle", "cross-sell", "cross sell", "add-on", "addon",
+             "goes with", "complete the", "offer for", "segment"},
 }
 
 
@@ -1231,6 +1275,19 @@ def select_story(agent: str, query: str):
         if key > best_key:
             best_id, best_key = story_id, key
     return best_id
+
+
+# Every dispatchable story must carry a non-empty, distinct intent vocabulary;
+# otherwise its agent silently falls back to cross-pool retrieval confidence,
+# which is not comparable between stories (FINDINGS.md defect 6).
+_missing = [s for a in STORY_HANDLERS for s in STORY_HANDLERS[a]
+            if not STORY_INTENT_TERMS.get(s)]
+assert not _missing, f"stories without intent terms: {_missing}"
+_seen: dict = {}
+for _sid, _terms in STORY_INTENT_TERMS.items():
+    _key = frozenset(_terms)
+    assert _key not in _seen, f"identical intent terms: {_seen[_key]} and {_sid}"
+    _seen[_key] = _sid
 
 
 HANDLERS = {agent: make_dispatcher(agent) for agent in STORY_HANDLERS}

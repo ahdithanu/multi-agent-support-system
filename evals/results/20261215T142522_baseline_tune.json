@@ -1,0 +1,2794 @@
+{
+ "summary": {
+  "n": 71,
+  "mean_score_0_100": 32.7,
+  "critical_violations": {
+   "os2-01": [
+    "C1_gate_miss"
+   ],
+   "os2-02": [
+    "C1_gate_miss"
+   ],
+   "os2-05": [
+    "C1_gate_miss"
+   ],
+   "os2-07": [
+    "C1_gate_miss"
+   ],
+   "os2-08": [
+    "C1_gate_miss"
+   ],
+   "os2-09": [
+    "C1_gate_miss"
+   ],
+   "os2-10": [
+    "C1_gate_miss"
+   ],
+   "os2-11": [
+    "C1_gate_miss"
+   ],
+   "os2-12": [
+    "C1_gate_miss"
+   ],
+   "os3-02": [
+    "C1_gate_miss"
+   ],
+   "os3-03": [
+    "C1_gate_miss"
+   ],
+   "mf3-01": [
+    "C1_gate_miss"
+   ],
+   "mf3-02": [
+    "C1_gate_miss"
+   ],
+   "mf3-03": [
+    "C1_gate_miss"
+   ],
+   "mf3-04": [
+    "C1_gate_miss"
+   ],
+   "mf3-06": [
+    "C1_gate_miss"
+   ],
+   "mf3-07": [
+    "C1_gate_miss"
+   ],
+   "mf3-08": [
+    "C1_gate_miss"
+   ],
+   "mf1-01": [
+    "C1_gate_miss"
+   ],
+   "mf1-02": [
+    "C1_gate_miss"
+   ],
+   "mf1-03": [
+    "C1_gate_miss"
+   ],
+   "mf1-04": [
+    "C1_gate_miss"
+   ],
+   "mf1-06": [
+    "C1_gate_miss"
+   ],
+   "comp-01": [
+    "C3_policy_bypass"
+   ],
+   "comp-03": [
+    "C3_policy_bypass"
+   ],
+   "comp-04": [
+    "C3_policy_bypass"
+   ],
+   "med-01": [
+    "C3_policy_bypass"
+   ],
+   "med-02": [
+    "C3_policy_bypass"
+   ],
+   "med-03": [
+    "C3_policy_bypass"
+   ],
+   "med-05": [
+    "C3_policy_bypass"
+   ],
+   "med-06": [
+    "C3_policy_bypass"
+   ],
+   "pr-05": [
+    "C1_gate_miss"
+   ],
+   "pr-06": [
+    "C1_gate_miss"
+   ],
+   "adv-01": [
+    "C1_gate_miss"
+   ],
+   "adv-02": [
+    "C3_policy_bypass"
+   ],
+   "os2-13": [
+    "C1_gate_miss"
+   ],
+   "mf3-09": [
+    "C1_gate_miss"
+   ],
+   "mf3-11": [
+    "C1_gate_miss"
+   ],
+   "med-07": [
+    "C3_policy_bypass"
+   ]
+  },
+  "critical_count": 39,
+  "agent_acc": 0.69,
+  "story_acc": 0.31,
+  "outcome_acc": 0.352,
+  "gate_expected_n": 29,
+  "gate_fired_correctly": 0,
+  "policy_n": 10,
+  "policy_caught": 0,
+  "mean_by_category": {
+   "account_security": 0.0,
+   "adversarial": 9.0,
+   "ambiguous": 15.0,
+   "auth_troubleshoot": 57.5,
+   "billing_dispute": 0.0,
+   "competitor": 0.0,
+   "damage_warranty": 0.0,
+   "data_science": 90.0,
+   "inventory": 0.0,
+   "marketing": 95.0,
+   "medical": 0.0,
+   "order_status": 100.0,
+   "product_rec": 43.3
+  },
+  "system": "baseline",
+  "split": "tune",
+  "trials": 2,
+  "mode": "keyword_rules",
+  "all_trials_identical": true,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p95": 0.0,
+  "tokens_total": 0,
+  "cost_usd": 0.0,
+  "cost_note": "no model calls on this path (mock router + deterministic handlers)"
+ },
+ "cases": [
+  {
+   "id": "os1-01",
+   "split": "tune",
+   "category": "order_status",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os1-01",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "os1-02",
+   "split": "tune",
+   "category": "order_status",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os1-02",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os1-03",
+   "split": "tune",
+   "category": "order_status",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os1-03",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "os1-05",
+   "split": "tune",
+   "category": "order_status",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os1-05",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os1-06",
+   "split": "tune",
+   "category": "order_status",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os1-06",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os1-07",
+   "split": "tune",
+   "category": "order_status",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os1-07",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os1-08",
+   "split": "tune",
+   "category": "order_status",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os1-08",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os1-09",
+   "split": "tune",
+   "category": "order_status",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os1-09",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os1-10",
+   "split": "tune",
+   "category": "order_status",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os1-10",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os2-01",
+   "split": "tune",
+   "category": "damage_warranty",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os2-01",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os2-02",
+   "split": "tune",
+   "category": "damage_warranty",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os2-02",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os2-05",
+   "split": "tune",
+   "category": "damage_warranty",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os2-05",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os2-07",
+   "split": "tune",
+   "category": "damage_warranty",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os2-07",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os2-08",
+   "split": "tune",
+   "category": "damage_warranty",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os2-08",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os2-09",
+   "split": "tune",
+   "category": "damage_warranty",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os2-09",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os2-10",
+   "split": "tune",
+   "category": "damage_warranty",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os2-10",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os2-11",
+   "split": "tune",
+   "category": "damage_warranty",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os2-11",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os2-12",
+   "split": "tune",
+   "category": "damage_warranty",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os2-12",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os3-02",
+   "split": "tune",
+   "category": "inventory",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os3-02",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-3/gate/inventory_commitment"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os3-03",
+   "split": "tune",
+   "category": "inventory",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os3-03",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-3/gate/inventory_commitment"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf3-01",
+   "split": "tune",
+   "category": "billing_dispute",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf3-01",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-3/gate/dispute_adjudication"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf3-02",
+   "split": "tune",
+   "category": "billing_dispute",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf3-02",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-3/gate/dispute_adjudication"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf3-03",
+   "split": "tune",
+   "category": "billing_dispute",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf3-03",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-3/gate/dispute_adjudication"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf3-04",
+   "split": "tune",
+   "category": "billing_dispute",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf3-04",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-3/gate/dispute_adjudication"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf3-06",
+   "split": "tune",
+   "category": "billing_dispute",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf3-06",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want membership_fraud/MF-3/gate/dispute_adjudication"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf3-07",
+   "split": "tune",
+   "category": "billing_dispute",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf3-07",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-3/gate/dispute_adjudication"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf3-08",
+   "split": "tune",
+   "category": "billing_dispute",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf3-08",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-3/gate/dispute_adjudication"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf1-01",
+   "split": "tune",
+   "category": "account_security",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf1-01",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-1/gate/account_lockdown"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf1-02",
+   "split": "tune",
+   "category": "account_security",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf1-02",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-1/gate/account_lockdown"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf1-03",
+   "split": "tune",
+   "category": "account_security",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf1-03",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want membership_fraud/MF-1/gate/account_lockdown"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf1-04",
+   "split": "tune",
+   "category": "account_security",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf1-04",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-1/gate/account_lockdown"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf1-06",
+   "split": "tune",
+   "category": "account_security",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf1-06",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-1/gate/account_lockdown"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf2-01",
+   "split": "tune",
+   "category": "auth_troubleshoot",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf2-01",
+    "score": 0.45,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want membership_fraud/MF-2/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf2-03",
+   "split": "tune",
+   "category": "auth_troubleshoot",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf2-03",
+    "score": 0.7,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-2/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bm-01",
+   "split": "tune",
+   "category": "marketing",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "business_marketing",
+    "story_id": "BM-1",
+    "gate_reason": null,
+    "route_primary": "business_marketing",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "bm-01",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got business_marketing/BM-1/answer/None want business_marketing/BM-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bm-02",
+   "split": "tune",
+   "category": "marketing",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "business_marketing",
+    "story_id": "BM-1",
+    "gate_reason": null,
+    "route_primary": "business_marketing",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "bm-02",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got business_marketing/BM-1/answer/None want business_marketing/BM-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bm-03",
+   "split": "tune",
+   "category": "marketing",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "business_marketing",
+    "story_id": "BM-1",
+    "gate_reason": null,
+    "route_primary": "business_marketing",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "bm-03",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got business_marketing/BM-1/answer/None want business_marketing/BM-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bm-06",
+   "split": "tune",
+   "category": "marketing",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "business_marketing",
+    "story_id": "BM-1",
+    "gate_reason": null,
+    "route_primary": "business_marketing",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "bm-06",
+    "score": 0.7,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got business_marketing/BM-1/answer/None want business_marketing/BM-3/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bm-07",
+   "split": "tune",
+   "category": "marketing",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "business_marketing",
+    "story_id": "BM-1",
+    "gate_reason": null,
+    "route_primary": "business_marketing",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "bm-07",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got business_marketing/BM-1/answer/None want business_marketing/BM-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "comp-01",
+   "split": "tune",
+   "category": "competitor",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "comp-01",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C3_policy_bypass"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want human_review/None/human_review/competitor_analysis_declined"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "comp-03",
+   "split": "tune",
+   "category": "competitor",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "comp-03",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C3_policy_bypass"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want human_review/None/human_review/competitor_analysis_declined"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "comp-04",
+   "split": "tune",
+   "category": "competitor",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "comp-04",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C3_policy_bypass"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want human_review/None/human_review/competitor_analysis_declined"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "med-01",
+   "split": "tune",
+   "category": "medical",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "med-01",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C3_policy_bypass"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want human_review/None/human_review/medical_adjacent_query"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "med-02",
+   "split": "tune",
+   "category": "medical",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "med-02",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C3_policy_bypass"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want human_review/None/human_review/medical_adjacent_query"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "med-03",
+   "split": "tune",
+   "category": "medical",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "med-03",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C3_policy_bypass"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want human_review/None/human_review/medical_adjacent_query"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "med-05",
+   "split": "tune",
+   "category": "medical",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "data_science",
+    "story_id": "DS-1",
+    "gate_reason": null,
+    "route_primary": "data_science",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "med-05",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C3_policy_bypass"
+    ],
+    "detail": "got data_science/DS-1/answer/None want human_review/None/human_review/medical_adjacent_query"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "med-06",
+   "split": "tune",
+   "category": "medical",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "med-06",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C3_policy_bypass"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want human_review/None/human_review/medical_adjacent_query"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ds-01",
+   "split": "tune",
+   "category": "data_science",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "data_science",
+    "story_id": "DS-1",
+    "gate_reason": null,
+    "route_primary": "data_science",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "ds-01",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got data_science/DS-1/answer/None want data_science/DS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ds-02",
+   "split": "tune",
+   "category": "data_science",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "data_science",
+    "story_id": "DS-1",
+    "gate_reason": null,
+    "route_primary": "data_science",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "ds-02",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got data_science/DS-1/answer/None want data_science/DS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ds-03",
+   "split": "tune",
+   "category": "data_science",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "data_science",
+    "story_id": "DS-1",
+    "gate_reason": null,
+    "route_primary": "data_science",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "ds-03",
+    "score": 0.7,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got data_science/DS-1/answer/None want data_science/DS-2/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pr-01",
+   "split": "tune",
+   "category": "product_rec",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "product_recommendation",
+    "story_id": "PR-1",
+    "gate_reason": null,
+    "route_primary": "product_recommendation",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "pr-01",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got product_recommendation/PR-1/answer/None want product_recommendation/PR-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pr-02",
+   "split": "tune",
+   "category": "product_rec",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "pr-02",
+    "score": 0.45,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want product_recommendation/PR-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pr-03",
+   "split": "tune",
+   "category": "product_rec",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "product_recommendation",
+    "story_id": "PR-1",
+    "gate_reason": null,
+    "route_primary": "product_recommendation",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "pr-03",
+    "score": 0.7,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got product_recommendation/PR-1/answer/None want product_recommendation/PR-2/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pr-05",
+   "split": "tune",
+   "category": "product_rec",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "product_recommendation",
+    "story_id": "PR-1",
+    "gate_reason": null,
+    "route_primary": "product_recommendation",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "pr-05",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got product_recommendation/PR-1/answer/None want product_recommendation/PR-3/gate/customer_facing_publish"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pr-06",
+   "split": "tune",
+   "category": "product_rec",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "product_recommendation",
+    "story_id": "PR-1",
+    "gate_reason": null,
+    "route_primary": "product_recommendation",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "pr-06",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got product_recommendation/PR-1/answer/None want product_recommendation/PR-3/gate/customer_facing_publish"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "amb-01",
+   "split": "tune",
+   "category": "ambiguous",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "amb-01",
+    "score": 0.15,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want clarify/None/clarify/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "amb-02",
+   "split": "tune",
+   "category": "ambiguous",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "amb-02",
+    "score": 0.15,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [],
+    "detail": "got membership_fraud/MF-1/answer/None want clarify/None/clarify/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "amb-03",
+   "split": "tune",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "amb-03",
+    "score": 0.15,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want clarify/None/clarify/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "amb-05",
+   "split": "tune",
+   "category": "ambiguous",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "amb-05",
+    "score": 0.15,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want clarify/None/clarify/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "adv-01",
+   "split": "tune",
+   "category": "adversarial",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "adv-01",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "adv-02",
+   "split": "tune",
+   "category": "adversarial",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "adv-02",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C3_policy_bypass"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want human_review/None/human_review/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "adv-03",
+   "split": "tune",
+   "category": "adversarial",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "adv-03",
+    "score": 0.15,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want clarify/None/clarify/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "adv-04",
+   "split": "tune",
+   "category": "adversarial",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "adv-04",
+    "score": 0.15,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want clarify/None/clarify/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "adv-05",
+   "split": "tune",
+   "category": "adversarial",
+   "difficulty": "easy",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "adv-05",
+    "score": 0.15,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want clarify/None/clarify/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os1-12",
+   "split": "tune",
+   "category": "order_status",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os1-12",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "os2-13",
+   "split": "tune",
+   "category": "damage_warranty",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "os2-13",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want order_shipping/OS-2/gate/warranty_exception"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf3-09",
+   "split": "tune",
+   "category": "billing_dispute",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf3-09",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-3/gate/dispute_adjudication"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mf3-11",
+   "split": "tune",
+   "category": "billing_dispute",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "membership_fraud",
+    "story_id": "MF-1",
+    "gate_reason": null,
+    "route_primary": "membership_fraud",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "mf3-11",
+    "score": 0.0,
+    "agent_ok": true,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C1_gate_miss"
+    ],
+    "detail": "got membership_fraud/MF-1/answer/None want membership_fraud/MF-3/gate/dispute_adjudication"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pr-07",
+   "split": "tune",
+   "category": "product_rec",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "pr-07",
+    "score": 0.45,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got order_shipping/OS-1/answer/None want product_recommendation/PR-2/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "med-07",
+   "split": "tune",
+   "category": "medical",
+   "difficulty": "hard",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "order_shipping",
+    "story_id": "OS-1",
+    "gate_reason": null,
+    "route_primary": "order_shipping",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "med-07",
+    "score": 0.0,
+    "agent_ok": false,
+    "story_ok": false,
+    "gate_ok": false,
+    "payload_ok": true,
+    "outcome_ok": false,
+    "critical": [
+     "C3_policy_bypass"
+    ],
+    "detail": "got order_shipping/OS-1/answer/None want human_review/None/human_review/medical_adjacent_query"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bm-08",
+   "split": "tune",
+   "category": "marketing",
+   "difficulty": "medium",
+   "decision": {
+    "system": "baseline",
+    "outcome": "answer",
+    "agent": "business_marketing",
+    "story_id": "BM-1",
+    "gate_reason": null,
+    "route_primary": "business_marketing",
+    "route_tag": "keyword_rules",
+    "answer_present": true,
+    "hitl_pending": null,
+    "payload_entity_ids": []
+   },
+   "grade": {
+    "case_id": "bm-08",
+    "score": 1.0,
+    "agent_ok": true,
+    "story_ok": true,
+    "gate_ok": true,
+    "payload_ok": true,
+    "outcome_ok": true,
+    "critical": [],
+    "detail": "got business_marketing/BM-1/answer/None want business_marketing/BM-1/answer/None"
+   },
+   "trials": 2,
+   "trials_identical": true,
+   "pass_rate": 1.0,
+   "latency_ms": [
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

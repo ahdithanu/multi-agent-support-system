@@ -108,16 +108,25 @@ def classify(state: VeloraAgentState, *, model: str | None = None) -> RouteDecis
             rationale=f"[policy:{match.reason}] {match.rationale}",
         )
 
-    # Layer 2: nearest labelled neighbour instead of a model call.
+    # Layer 2: per-agent evidence aggregation instead of a model call. A single
+    # nearest row made the margin hostage to one close row from another agent,
+    # which over-clarified queries whose aggregate evidence was one-sided
+    # (eval hillclimb iteration 2, evals/HILLCLIMB.md). Each agent's evidence
+    # is the sum of its top-K row scores, and the margin is computed between
+    # agents, which is what the dispatch threshold is actually about.
+    _TOP_K = 4
     qt = frozenset(_tokens(query))
-    scored = sorted(
-        ((_score(qt, toks), agent, sec) for toks, agent, sec in _corpus()),
-        key=lambda x: x[0],
-        reverse=True,
-    )
-    top, runner = scored[0], (scored[1] if len(scored) > 1 else (0.0, None, []))
+    per_agent: dict[str, list[float]] = {}
+    for toks, agent, _sec in _corpus():
+        per_agent.setdefault(agent, []).append(_score(qt, toks))
+    agg = {
+        agent: sum(sorted(scores, reverse=True)[:_TOP_K])
+        for agent, scores in per_agent.items()
+    }
+    ranked = sorted(agg.items(), key=lambda x: x[1], reverse=True)
+    (best_agent, best_score), (next_agent, next_score) = ranked[0], ranked[1]
 
-    if top[0] <= 0.0:
+    if best_score <= 0.0:
         return RouteDecision(
             primary="clarify",
             confidence=0.0,
@@ -128,13 +137,11 @@ def classify(state: VeloraAgentState, *, model: str | None = None) -> RouteDecis
             ),
         )
 
-    # Margin between the best and second-best label, mapped into the band the
-    # dispatch threshold operates on. Ties collapse toward clarify on purpose.
-    margin = 1.0 - (runner[0] / top[0] if top[0] else 0.0) if runner[1] != top[1] else 1.0
+    margin = 1.0 - (next_score / best_score)
     confidence = round(min(0.95, 0.45 + 0.50 * margin), 3)
 
-    primary = top[1] if top[1] in VALID_TARGETS else "clarify"
-    secondary = [s for s in top[2] if s in VALID_TARGETS and s != primary]
+    primary = best_agent if best_agent in VALID_TARGETS else "clarify"
+    secondary = [next_agent] if next_score > 0.0 and next_agent in VALID_TARGETS else []
 
     if primary != "human_review" and confidence < CLARIFY_THRESHOLD:
         return RouteDecision(
@@ -142,8 +149,8 @@ def classify(state: VeloraAgentState, *, model: str | None = None) -> RouteDecis
             confidence=confidence,
             secondary=[],
             rationale=(
-                f"[mock_router] Nearest labelled neighbour was {top[1]}, but the margin "
-                f"over the next label gives confidence {confidence:.2f}, below the "
+                f"[mock_router] Strongest agent evidence was {best_agent}, but the margin "
+                f"over {next_agent} gives confidence {confidence:.2f}, below the "
                 f"{CLARIFY_THRESHOLD} dispatch threshold. Asking instead of guessing."
             ),
         )
@@ -153,8 +160,9 @@ def classify(state: VeloraAgentState, *, model: str | None = None) -> RouteDecis
         confidence=confidence,
         secondary=secondary,
         rationale=(
-            f"[mock_router] Lexical nearest neighbour over {len(_corpus())} labelled "
-            f"training rows selected {primary} (score {top[0]:.3f}). No model was called."
+            f"[mock_router] Aggregated lexical evidence over {len(_corpus())} labelled "
+            f"training rows selected {primary} (top-{_TOP_K} sum {best_score:.3f} vs "
+            f"{next_agent} {next_score:.3f}). No model was called."
         ),
     )
 

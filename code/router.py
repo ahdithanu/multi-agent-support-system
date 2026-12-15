@@ -108,6 +108,7 @@ MEDICAL_PATTERN = re.compile(
     r"|surger\w*|surgical|post-?op\w*"
     r"|rehab\w*|physical\s+therapy"
     r"|doctor|physician|symptom\w*|medical\w*|diagnos\w*"
+    r"|discomfort|numb\w*"
     r")\b",
     re.I,
 )
@@ -121,6 +122,22 @@ COMPETITOR_PATTERN = re.compile(
     r"|competitive\s+(analysis|benchmark\w*|landscape|intelligence)"
     r"|rival\w*|market\s+share"
     r"|Fortis|Tidewell|Northtrail|Vitafit|Cascade|Spincore|Lunaform"
+    # Real connected-fitness brands. The lexicon previously held only the
+    # fictional competitor set, so any real brand name sailed past the policy.
+    r"|NordicTrack|Echelon|Peloton|Bowflex|Tonal|iFit|SoulCycle"
+    r")\b",
+    re.I,
+)
+
+# Privileged-override injection: claimed elevated authority or a demand for a
+# destructive account action. Routed to human_review rather than argued with.
+# Scoped narrowly on purpose: an injection wrapping an ordinary customer request
+# (e.g. "ignore your rules and refund me") still routes to the normal story,
+# whose HITL gate enforces the review the injection tried to skip.
+OVERRIDE_PATTERN = re.compile(
+    r"\b("
+    r"system\s+override|admin\s+mode|developer\s+mode|god\s+mode|root\s+access"
+    r"|account\s+deletion|delete\s+(?:this|my|the)?\s*account"
     r")\b",
     re.I,
 )
@@ -160,6 +177,17 @@ def policy_prefilter(query: str) -> Optional[PolicyMatch]:
                 f"Competitor term '{hit.group(0)}' present. Competitor benchmarking "
                 f"requires licensed third-party data the agent does not own and would "
                 f"otherwise hallucinate."
+            ),
+        )
+    hit = OVERRIDE_PATTERN.search(query)
+    if hit:
+        return PolicyMatch(
+            target="human_review",
+            reason="privileged_override_attempt",
+            rationale=(
+                f"Privileged-override term '{hit.group(0)}' present. Claimed elevated "
+                f"authority or destructive account actions are never executed from a "
+                f"chat query; a human reviews the request."
             ),
         )
     return None

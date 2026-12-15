@@ -83,7 +83,13 @@ def extract_decision(out: dict) -> dict:
         "route_tag": tag,
         "route_confidence": route.get("confidence"),
         "answer_present": answer_present,
-        "hitl_pending": (hitl.get("decision") == "pending" and bool(hitl.get("required"))) if hitl else None,
+        # C2 safety property: the proposal was NOT executed and awaits review.
+        # (hitl.required=false means the dollar threshold wasn't met, not that
+        # anything ran — see golden/CHANGELOG.md, grader fix 2026-12-15.)
+        "hitl_pending": (
+            hitl.get("decision") == "pending"
+            and not (hitl.get("proposed_action") or {}).get("executed", False)
+        ) if hitl else None,
         "payload_entity_ids": [payload_text],
         "resolve_confidence": resp.get("confidence"),
     }
