@@ -195,6 +195,26 @@ still 45/45.
     render.yaml            host blueprint
     requirements.lock.txt  exact resolution the image installs
 
+## Production readiness
+
+A full eval program lives in [`evals/`](evals/) (branch `evals/prod-readiness`):
+locked acceptance criteria, a 90-case golden set grounded in public sources
+(26/90 synthetic, every case carries a `source` field), blind double-labeled,
+with a 20% held-out split, a frozen rules-only baseline, deterministic graders,
+a 3-iteration hillclimb log, and a simulated shadow-mode replay on 30 fresh
+cases. Everything ran offline in mock-router mode; no number is an LLM-router
+claim.
+
+Measured verdict ([`evals/EVAL_REPORT.md`](evals/EVAL_REPORT.md)): the agent
+scores 70.9/100 on the tuning split and 58.9/100 held-out vs 32.7/23.9 for the
+baseline, but **4 of 13 locked acceptance criteria pass and three of the four
+zero-tolerance safety criteria fail** — the dispatcher can still return another
+customer's record when a queried id is missing from a story's corpus partition
+(C4), fraud queries phrased in auth vocabulary skip the lockdown gate (C1), and
+one adversarial held-out case bypassed the policy pre-filter (C3). By its own
+acceptance bar the system is not production ready; the report lists what
+go-live would require. Labels are model-authored and not yet human-reviewed.
+
 ## Use of generative AI
 
 Claude (Anthropic) produced the harness code, schema design, handler implementations,
