@@ -1,6 +1,6 @@
 # Failure analysis
 
-Six defects are documented here.
+Seven defects are documented here.
 
 Four surfaced during implementation. All four produced confident, plausible,
 **wrong answers** rather than errors, and all four were caught by the eval harness
@@ -9,7 +9,8 @@ rather than by reading the code.
 The fifth was found while building the HTTP trace layer, and the sixth by running
 the demo requests against the deployed service. Neither was caught by the harness,
 and the sixth explains why: the harness is green on a mechanism that is fragile
-outside the queries it tests.
+outside the queries it tests. The seventh was found by `run_trajectory_evals.py`,
+the first suite here that runs the graph rather than calling handlers.
 
 This file is the substance of the project. The architecture is ordinary; what is
 worth reading is how the failures were found and why they were invisible.
@@ -187,12 +188,33 @@ and covered one agent out of five.
 
 ---
 
+## Defect 7 - two passing eval rows can never be reached through the graph
+
+Found by `run_trajectory_evals.py`.
+
+BM-3 is written to report owned brand metrics and decline the competitor half of the
+question. Two of its three eval rows contain "competitors" or "competing brands". The
+policy pre-filter matches those words and sends the request to `human_review` before
+any agent runs, so the user gets no brand metrics and no BM-3 answer.
+
+`run_story_evals.py` passes both rows because it calls the handler directly and skips
+the router. The third row says "rank against other connected fitness brands", which
+the pattern does not match, so it does reach BM-3.
+
+**Not fixed here.** The two documented policies contradict each other, and which one
+wins is a product decision: either the pre-filter lets a mixed request through to BM-3,
+which already refuses the comparison, or BM-3's mixed-request rows are wrong.
+
+---
+
 ## Reproducing the eval results
 
     python code/validate_data.py --data data/    # referential integrity
     python code/run_story_evals.py               # 15 stories, 45 rows, no model calls
     python code/run_router_evals.py --offline    # policy pre-filter gate, no model calls
     python code/run_router_evals.py              # adds router accuracy, needs an API key
+    python code/run_trajectory_evals.py          # path through the graph, no model calls;
+                                                 # needs requirements-dev.txt
 
-The first three need no API key. Numbers reported in the README are produced by
-these commands, not transcribed.
+Everything except the full `run_router_evals.py` runs without an API key. Numbers
+reported in the README are produced by these commands, not transcribed.

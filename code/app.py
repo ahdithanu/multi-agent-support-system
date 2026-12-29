@@ -19,6 +19,7 @@ from __future__ import annotations
 import collections
 import os
 import pathlib
+import secrets
 import sys
 import threading
 import time
@@ -41,7 +42,9 @@ try:
 except ImportError:  # python-dotenv is declared, but never hard-fail on it
     pass
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Request
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
 from pydantic import BaseModel, Field
 
 import agents  # noqa: F401  - registers the five agent contracts
@@ -225,7 +228,47 @@ def _client_key(request: Request) -> str:
 # Built once at process start. graph.py warns against caching a compiled graph
 # across *edits*; inside a running server there are no edits, and rebuilding per
 # request would recompile the topology on every call for no benefit.
-GRAPH = build_graph(_classify, handlers=HANDLERS)
+#
+# Approvals are off unless REVIEW_TOKEN is set. This endpoint is public, and a gate
+# that any anonymous caller can approve is not a gate.
+REVIEW_TOKEN = os.environ.get("REVIEW_TOKEN", "").strip()
+CHECKPOINTER = InMemorySaver() if REVIEW_TOKEN else None
+GRAPH = build_graph(_classify, handlers=HANDLERS, checkpointer=CHECKPOINTER)
+
+
+class _PendingReviews:
+    """Which paused runs may still be decided, oldest evicted first.
+
+    Paused runs live in process memory, so a restart (or a free instance going to
+    sleep) drops them. The cap is what stops anonymous /query traffic from growing
+    that memory without bound.
+    """
+
+    def __init__(self, limit: int) -> None:
+        self.limit = max(1, limit)
+        self._ids: collections.OrderedDict[str, None] = collections.OrderedDict()
+        self._lock = threading.Lock()
+
+    def add(self, trace_id: str) -> None:
+        with self._lock:
+            self._ids[trace_id] = None
+            evicted = []
+            while len(self._ids) > self.limit:
+                evicted.append(self._ids.popitem(last=False)[0])
+        for old in evicted:
+            CHECKPOINTER.delete_thread(old)
+
+    def claim(self, trace_id: str) -> bool:
+        """Take the run. False if unknown or already taken, so a run is decided once."""
+        with self._lock:
+            return self._ids.pop(trace_id, "missing") is None
+
+
+PENDING = _PendingReviews(int(os.environ.get("MAX_PENDING_REVIEWS", "500")))
+
+
+def _thread(trace_id: str) -> dict:
+    return {"configurable": {"thread_id": trace_id}}
 
 app = FastAPI(
     title="Multi-agent support system",
@@ -306,6 +349,12 @@ class QueryRequest(BaseModel):
     session_id: Optional[str] = None
 
 
+class ReviewRequest(BaseModel):
+    decision: Literal["approved", "rejected", "modified"]
+    reviewer_id: str = Field(min_length=1, max_length=200)
+    note: Optional[str] = Field(default=None, max_length=2000)
+
+
 # ----------------------------------------------------------------------------------
 # Routes
 # ----------------------------------------------------------------------------------
@@ -381,17 +430,25 @@ def query(req: QueryRequest, request: Request) -> dict:
             headers={"Retry-After": str(retry_after)},
         )
 
+    trace_id = str(uuid.uuid4())
     state = initial_state(
-        trace_id=str(uuid.uuid4()),
+        trace_id=trace_id,
         session_id=req.session_id or str(uuid.uuid4()),
         user_id="demo-user",
         user_role=req.user_role,
         query_text=req.query,
     )
     try:
-        final = GRAPH.invoke(state)
+        final = GRAPH.invoke(state, _thread(trace_id))
     except Exception as exc:
+        if CHECKPOINTER is not None:
+            CHECKPOINTER.delete_thread(trace_id)
         raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {exc}")
+    if CHECKPOINTER is not None:
+        if "__interrupt__" in final:
+            PENDING.add(trace_id)
+        else:
+            CHECKPOINTER.delete_thread(trace_id)
 
     response = dict(final.get("agent_response") or {})
     served_by = _decided_by((final.get("route") or {}).get("rationale", ""))
@@ -417,4 +474,29 @@ def query(req: QueryRequest, request: Request) -> dict:
         "trace": _build_trace(final),
         "audit_log": final.get("audit_log", []),
         "errors": final.get("errors", []),
+    }
+
+
+@app.post("/review/{trace_id}")
+def review(trace_id: str, req: ReviewRequest,
+           x_review_token: str = Header(default="")) -> dict:
+    """Decide a paused run. Resumes the same graph run; it does not start a new one."""
+    if CHECKPOINTER is None:
+        raise HTTPException(status_code=503, detail="Approvals are off: REVIEW_TOKEN is not set.")
+    if not secrets.compare_digest(x_review_token.encode(), REVIEW_TOKEN.encode()):
+        raise HTTPException(status_code=401, detail="Missing or wrong X-Review-Token.")
+    if not PENDING.claim(trace_id):
+        raise HTTPException(
+            status_code=404,
+            detail="No run is waiting under this trace_id. It was already decided, "
+                   "was never gated, or was lost to a restart.",
+        )
+    try:
+        final = GRAPH.invoke(Command(resume=req.model_dump()), _thread(trace_id))
+    finally:
+        CHECKPOINTER.delete_thread(trace_id)
+    return {
+        "trace_id": trace_id,
+        "trace": _build_trace(final),
+        "audit_log": final.get("audit_log", []),
     }

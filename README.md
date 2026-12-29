@@ -9,6 +9,7 @@ refuse outright, and a per-response trace that names which layer produced the an
     GET  /health    routing mode, agent and story counts, active limits
     GET  /whoami    the proxy chain and the rate-limit key derived from it
     POST /query     {"query": "...", "user_role": "member"}
+    POST /review/{trace_id}   decide a paused request; off unless REVIEW_TOKEN is set
     GET  /docs      OpenAPI
 
 The service runs on a free instance, so the first request after an idle period takes
@@ -87,6 +88,14 @@ strategy published, no bundle published.
     BM-2  customer_facing_publish   DS-3  medical_adjacent_query
     PR-3  customer_facing_publish
 
+**A held request can be resumed.** With `REVIEW_TOKEN` set, a gated run pauses on a
+LangGraph `interrupt()` and `POST /review/{trace_id}` with an `X-Review-Token` header
+continues that same run with `approved`, `rejected` or `modified`. The decision and
+reviewer are appended to the audit log. Nothing is executed on approval, because there
+is no backend to execute against. Paused runs are held in memory and are lost on
+restart; keeping them would take a database-backed checkpointer. With no token set,
+gated runs simply end at the gate.
+
 **Two stories refuse outright.** MF-3 files a payment dispute and leaves adjudication
 null under Reg E and card-network liability. BM-3 reports owned brand metrics and
 declines competitor comparison, because Velora does not license third-party
@@ -99,12 +108,17 @@ competitor data. Refusing is the correct output there, not a degraded one.
     python code/run_router_evals.py --offline     # policy pre-filter gate
     python code/run_router_evals.py               # adds router accuracy, needs a key
 
+    pip install -r requirements-dev.txt
+    python code/run_trajectory_evals.py           # path through the graph, 48 rows
+    pytest tests                                  # pause and resume over HTTP
+
 Current results, re-run on 2026-12-12:
 
 | suite | result | needs a key |
 |---|---|---|
 | `validate_data.py` | 0 violations | no |
 | `run_story_evals.py` | 45 / 45 | no |
+| `run_trajectory_evals.py` (2026-12-29) | 44 / 48, the other 4 are defects 6 and 7 | no |
 | policy gate, offline subset | 8 / 8 (4 medical, 4 competitor) | no |
 | policy gate, full 12 rows | not run | yes |
 | router accuracy, 18 rows | not run | yes |
@@ -149,7 +163,7 @@ only shows its three good paths is marketing, not evidence.
 
 ## Failure analysis
 
-Six defects are documented in [FINDINGS.md](FINDINGS.md).
+Seven defects are documented in [FINDINGS.md](FINDINGS.md).
 
 Four surfaced during implementation. All four produced confident, plausible wrong
 answers rather than errors, and all four were caught by the eval harness rather than
@@ -168,6 +182,9 @@ five agents, so the other four silently fall back to comparing confidence scores
 across pools where they are not comparable. Twelve of thirty-five contested
 selections in the eval set turn on margins below 0.05 of that quantity. The suite is
 still 45/45.
+
+The seventh is that two of those 45 rows can never be reached through the graph: the
+policy pre-filter stops them before the story they test.
 
 ## Operational limits
 
