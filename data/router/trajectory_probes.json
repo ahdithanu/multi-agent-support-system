@@ -1,0 +1,8 @@
+[
+  {"id": "refund_plain", "agent": "order_shipping", "story_id": "OS-2",
+   "query": "I want to return the Cycle+ for a refund"},
+  {"id": "refund_with_order_id", "agent": "order_shipping", "story_id": "OS-2",
+   "query": "cancel my order ORD-58213 and return the Cycle+ for a refund"},
+  {"id": "refund_no_order_id", "agent": "order_shipping", "story_id": "OS-2",
+   "query": "I want to cancel my order and get a refund"}
+]

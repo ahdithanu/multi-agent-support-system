@@ -31,6 +31,7 @@ if str(_CODE_DIR) not in sys.path:
     sys.path.insert(0, str(_CODE_DIR))
 
 from langgraph.graph import StateGraph, START, END
+from langgraph.types import interrupt
 
 import re
 import typing
@@ -183,7 +184,8 @@ def human_review_node(state: VeloraAgentState) -> dict:
     """Terminal hold for anything that crossed a cost-asymmetry gate.
 
     The agent has already produced a *proposed* action. This node does not
-    execute it. In production LangGraph would interrupt here for a real reviewer.
+    execute it. When the graph is built with a checkpointer, await_review follows
+    and pauses the run for a real reviewer.
     """
     assert_channels_declared("hitl", "audit_log")
 
@@ -224,6 +226,39 @@ def human_review_node(state: VeloraAgentState) -> dict:
         "hitl": HITLRequest(**hitl),
         "audit_log": _audit(state, "human_review", {
             "reason": hitl.get("reason"), "decision": hitl["decision"],
+        }),
+    }
+
+
+def await_review_node(state: VeloraAgentState) -> dict:
+    """Pauses the run until a reviewer answers, then records what they decided.
+
+    Separate from human_review because interrupt() discards the writes of the node
+    it is called in: the pending gate has to be committed to state before the
+    pause, or a caller would see a held request with no reason on it.
+
+    LangGraph re-runs this node from the top on resume, so nothing with a side
+    effect may go above interrupt(). Approval is recorded, not acted on: this
+    project has no order, payment or publishing backend to execute against.
+    """
+    assert_channels_declared("hitl", "audit_log")
+    hitl = dict(state.get("hitl") or {})
+    review = interrupt({
+        "trace_id": state.get("trace_id"),
+        "reason": hitl.get("reason"),
+        "proposed_action": hitl.get("proposed_action"),
+    })
+
+    decision = review.get("decision")
+    if decision not in ("approved", "rejected", "modified"):
+        raise ValueError(f"Not a final review decision: {decision!r}")
+    hitl["decision"] = decision
+    hitl["reviewer_id"] = review["reviewer_id"]
+    hitl["reviewer_note"] = review.get("note")
+    return {
+        "hitl": HITLRequest(**hitl),
+        "audit_log": _audit(state, "await_review", {
+            "decision": decision, "reviewer_id": review["reviewer_id"],
         }),
     }
 
@@ -286,13 +321,17 @@ def route_from_agent(state: VeloraAgentState) -> str:
 # Graph construction
 # ----------------------------------------------------------------------------------
 
-def build_graph(classify, handlers: Optional[dict[str, Callable]] = None):
+def build_graph(classify, handlers: Optional[dict[str, Callable]] = None,
+                checkpointer=None):
     """Build and compile the graph fresh.
 
     Args:
         classify: callable(state) -> RouteDecision. The router brain.
         handlers: optional {agent_name: handler}. Agents absent from this dict
             become declared-but-not-implemented nodes.
+        checkpointer: optional LangGraph checkpointer. With one, a gated run pauses
+            at await_review and is resumed with Command(resume=...). Without one a
+            pause could never be resumed, so gated runs end at human_review.
 
     Returns:
         A compiled LangGraph. Call this again after any edit; do not cache.
@@ -323,10 +362,15 @@ def build_graph(classify, handlers: Optional[dict[str, Callable]] = None):
             agent, route_from_agent, {"human_review": "human_review", END: END}
         )
 
-    builder.add_edge("human_review", END)
+    if checkpointer is None:
+        builder.add_edge("human_review", END)
+    else:
+        builder.add_node("await_review", await_review_node)
+        builder.add_edge("human_review", "await_review")
+        builder.add_edge("await_review", END)
     builder.add_edge("clarify", END)
 
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 
 def render_mermaid(compiled) -> str:
